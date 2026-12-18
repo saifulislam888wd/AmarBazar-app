@@ -1,0 +1,380 @@
+@import "tailwindcss";
+@source "../../../shared";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   Focus & Accessibility Rules
+   ========================================= */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
+  outline: none;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* =========================================
+   Dark Mode Base Overrides
+   ========================================= */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-slate-100 {
+  background-color: var(--color-slate-950);
+}
+
+html.dark .bg-white,
+html.dark .bg-slate-50 {
+  background-color: var(--color-slate-900);
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-100 {
+  border-color: var(--color-slate-700);
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: var(--color-slate-100);
+}
+
+/* =========================================
+   Page Content Surfaces & Tables
+   ========================================= */
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-white"],
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-50"],
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"],
+.app-page-content table,
+.app-page-content thead,
+.app-page-content tbody tr[class*="bg-white"],
+.app-page-content tbody tr[class*="bg-slate-50"],
+.app-page-content tbody tr[class*="bg-slate-100"] {
+  background-color: rgb(255 255 255 / 20%) !important;
+  border-color: rgb(255 255 255 / 55%);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-white"]:hover:not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-50"]:hover:not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"]:hover:not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-white"]:focus-within:not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-50"]:focus-within:not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"]:focus-within:not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)) {
+  background-color: rgb(255 255 255 / 30%) !important;
+  border-color: rgb(255 255 255 / 90%);
+  box-shadow: 0 8px 24px rgb(255 255 255 / 16%);
+}
+
+/* =========================================
+   Admin Glass Theme
+   ========================================= */
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-white"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-50"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-gray-50"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-gray-100"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-neutral-50"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-neutral-100"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-zinc-50"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-zinc-100"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-stone-50"],
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-stone-100"] {
+  background-color: rgb(255 255 255 / 5%) !important;
+  border-color: rgb(255 255 255 / 32%) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 10%), inset 0 1px 0 rgb(255 255 255 / 14%) !important;
+}
+
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-white"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-50"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-gray-50"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-gray-100"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-neutral-50"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-neutral-100"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-zinc-50"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-zinc-100"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-stone-50"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)),
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-stone-100"]:is(:hover, :focus-within):not(.product-card-surface):not(:has(.product-card-surface:hover)):not(:has(.product-card-surface:focus-within)) {
+  background-color: rgb(255 255 255 / 8%) !important;
+  border-color: rgb(255 255 255 / 48%) !important;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 14%), inset 0 1px 0 rgb(255 255 255 / 20%) !important;
+}
+
+.app-page-content.admin-glass-theme :is(table, thead, tbody, tr, th, td) {
+  background-color: rgb(255 255 255 / 5%) !important;
+  border-color: rgb(255 255 255 / 32%) !important;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.app-page-content.admin-glass-theme :is(tbody tr, th, td):is(:hover, :focus-within) {
+  background-color: rgb(255 255 255 / 8%) !important;
+}
+
+/* =========================================
+   Stacked Gift Hero Slider
+   ========================================= */
+.gift-hero-swiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 72px;
+}
+
+
+/* =========================================
+   Product Card Surface
+   ========================================= */
+.app-page-content .product-card-surface,
+.app-page-content.admin-glass-theme .product-card-surface {
+  background-color: rgb(255 255 255 / 1%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.app-page-content .product-card-surface:hover,
+.app-page-content .product-card-surface:focus-within,
+.app-page-content.admin-glass-theme .product-card-surface:hover,
+.app-page-content.admin-glass-theme .product-card-surface:focus-within {
+  background-color: rgb(255 255 255 / 2%) !important;
+  box-shadow: none !important;
+}
+
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"].product-card-surface,
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"].product-card-surface {
+  background-color: rgb(255 255 255 / 1%) !important;
+  border: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"].product-card-surface:hover,
+.app-page-content :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"].product-card-surface:focus-within,
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"].product-card-surface:hover,
+.app-page-content.admin-glass-theme :is(article, section, div, form)[class*="rounded"][class*="bg-slate-100"].product-card-surface:focus-within {
+  background-color: rgb(255 255 255 / 2%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   Typography, Links & Buttons
+   ========================================= */
+.app-page-content :is(h1, h2, h3) {
+  color: #9a3412;
+}
+
+html.dark .app-page-content :is(h1, h2, h3) {
+  color: #fdba74;
+}
+
+.app-page-content a:not([class*="text-red-"]):not([class*="text-rose-"]):hover {
+  color: #c2410c;
+}
+
+.app-page-content button:not(:disabled):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="bg-green-"]):not([class*="bg-emerald-"]) {
+  border-color: rgb(255 255 255 / 60%);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.app-page-content button:not(:disabled):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="bg-green-"]):not([class*="bg-emerald-"]):hover {
+  border-color: rgb(255 255 255 / 95%);
+  box-shadow: 0 4px 12px rgb(255 255 255 / 20%);
+  transform: translateY(-1px);
+}
+
+.app-page-content button[class*="bg-indigo-"],
+.app-page-content button[class*="bg-blue-"] {
+  background-color: #ea580c !important;
+  border-color: rgb(255 255 255 / 85%) !important;
+  color: white !important;
+}
+
+.app-page-content button[class*="bg-indigo-"]:hover,
+.app-page-content button[class*="bg-blue-"]:hover {
+  background-color: #c2410c !important;
+  border-color: rgb(255 255 255 / 95%) !important;
+}
+
+/* =========================================
+   Cart Active Card & Animations (Very Low Opacity)
+   ========================================= */
+.cart-active-card {
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 0 6px rgba(250, 204, 21, 0.05),
+    0 0 12px rgba(239, 68, 68, 0.04),
+    0 0 18px rgba(245, 158, 11, 0.04);
+}
+
+.cart-active-card::before,
+.cart-active-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 2px;
+  inset: -2px;
+  z-index: 5;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.cart-active-card::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(235, 225, 188, 0.25),
+    rgba(206, 181, 181, 0.25),
+    rgba(255, 255, 255, 0.75)
+  );
+  background-size: 300% 100%;
+  filter:
+    drop-shadow(0 0 2px rgba(250, 204, 21, 0.8))
+    drop-shadow(0 0 4px rgba(239, 68, 68, 0.6));
+  animation: cart-border-flow 3.5s linear infinite;
+}
+
+.cart-active-card::after {
+  background:
+    radial-gradient(circle, rgba(72, 255, 0, 0.70) 0 1.5px, transparent 3px) 0 0 / 22px 22px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.70) 0 1.5px, transparent 3px) 10px 11px / 31px 31px,
+    radial-gradient(circle, rgba(68, 85, 239, 0.70) 0 1.5px, transparent 3px) 10px 11px / 31px 31px,
+    radial-gradient(circle, rgba(255, 0, 0, 0.70) 0 1px, transparent 2px) 5px 15px / 27px 27px,
+    radial-gradient(circle, rgba(72, 255, 0, 0.70) 0 1.5px, transparent 3px) 0 0 / 22px 22px;
+  filter:
+    drop-shadow(0 0 2px rgba(250, 204, 21, 0.8))
+    drop-shadow(0 0 3px rgba(239, 68, 68, 0.6));
+  animation: cart-border-sparkle 1.5s linear infinite;
+}
+
+@keyframes cart-border-flow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes cart-border-sparkle {
+  to {
+    background-position: 44px 44px, -52px 52px, 30px -40px;
+  }
+}
+
+.cart-pulse-button {
+  background: linear-gradient(135deg, #f97316, #facc15, #ef4444, #22c55e);
+  background-size: 300% 300%;
+  animation: cart-music-light 2.4s ease-in-out infinite, cart-color-cycle 3.2s ease-in-out infinite;
+  will-change: transform, filter, box-shadow;
+}
+
+@keyframes cart-music-light {
+  0%, 100% {
+    filter: brightness(0.92);
+    box-shadow:
+      0 0 5px rgba(255, 233, 163, 0.55),
+      0 0 10px rgba(255, 215, 100, 0.35),
+      inset 0 0 5px rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    filter: brightness(1.28);
+    box-shadow:
+      0 0 8px rgba(255, 233, 163, 0.95),
+      0 0 18px rgba(255, 215, 100, 0.85),
+      0 0 28px rgba(212, 164, 55, 0.55),
+      inset 0 0 10px rgba(255, 255, 255, 0.65);
+  }
+}
+
+@keyframes cart-color-cycle {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =========================================
+   Reduced Motion
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .app-page-content :is(article, section, div, form, table, thead, tbody tr),
+  .app-page-content button {
+    transition: none;
+  }
+
+  .cart-active-card::before,
+  .cart-active-card::after,
+  .cart-pulse-button {
+    animation: none;
+  }
+}
+
+/* =========================================
+   Print Styles
+   ========================================= */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body > * {
+    visibility: hidden;
+  }
+
+  .print-invoice,
+  .print-invoice *,
+  #payroll-payslip,
+  #payroll-payslip * {
+    visibility: visible;
+  }
+
+  .print-invoice {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: white;
+  }
+
+  #payroll-payslip {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    width: 100%;
+    padding: 24px;
+    background: white;
+    color: #0f172a;
+  }
+
+  .print-invoice > section {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

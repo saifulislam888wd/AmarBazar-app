@@ -1,0 +1,41 @@
+@keyframes newCommentGlowCycle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    background-color: #ef4444; /* Red */
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+  }
+  20% {
+    opacity: 0.35;
+    transform: scale(0.94);
+    background-color: #f97316; /* Orange */
+    color: #ffffff;
+    box-shadow: 0 0 6px rgba(249, 115, 22, 0.4);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.08);
+    background-color: #eab308; /* Yellow */
+    color: #0f172a;
+    box-shadow: 0 0 14px rgba(234, 179, 8, 0.9);
+  }
+  60% {
+    opacity: 0.4;
+    transform: scale(0.95);
+    background-color: #10b981; /* Emerald */
+    color: #ffffff;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.45);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.07);
+    background-color: #6366f1; /* Indigo */
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.9);
+  }
+}
+
+.animate-new-comment-blink {
+  animation: newCommentGlowCycle 1.2s ease-in-out infinite;
+}

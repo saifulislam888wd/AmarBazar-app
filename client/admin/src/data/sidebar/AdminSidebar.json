@@ -1,0 +1,490 @@
+[
+  {
+    "id": "DashboardOverview",
+    "name": "Dashboard & Analytics",
+    "icon": "📊",
+    "children": [
+      {"id": "AdminDashboard","name": "📈 Overview & Sales Stats"},
+      {"id": "LiveTraffic","name": "🔴 Live Visitor & Traffic"},
+      {"id": "SalesReport","name": "📑 Advanced Reports"}
+    ]
+  },
+  {
+    "id": "MyShop",
+    "name": "E-commerce System",
+    "icon": "🛒",
+    "children": [
+      {
+        "id": "Product",
+        "name": "📦 Product Management",
+        "children": [
+          {"id": "AdminProducts","name": "📝 Products List"},
+          {"id": "ProductDetailsList","name": "👁️ Product Details List"},
+          {"id": "CategoryAdd","name": "📂 Manage categories"},
+          {"id": "BrandAdd","name": "🏷️ Brands & Manufacturers"}
+        ]
+      },
+      {
+        "id": "Order",
+        "name": "🛍️ Orders Management",
+        "children": [
+          {"id": "AdminOrders","name": "📄 Order List"},
+          {"id": "AdminChallans","name": "➕ Invoice & Challans"},
+          {"id": "POSOrders","name": "💻 POS / In-Store Orders"},
+          {"id": "AdminReturns","name": "🔄 Returns, Refunds & RMA"},
+          {"id": "AbandonedCarts","name": "🛒 Abandoned Carts Recovery"}
+        ]
+      },
+      {
+        "id": "Inventory",
+        "name": "🏭 Inventory & Warehousing",
+        "children": [
+          {"id": "StockOverview","name": "📊 Real-time Stock Overview"},
+          {"id": "Warehouses","name": "🏢 Multiple Warehouses"},
+          {"id": "PurchaseOrders","name": "📑 Purchase Orders (PO)"},
+          {"id": "Suppliers","name": "🤝 Suppliers / Vendors"},
+          {"id": "StockTransfer","name": "🔄 Stock Transfer"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AdminStaff",
+    "name": "Office Control",
+    "icon": "👨‍💼",
+    "children": [
+        {
+          "id": "FinancialTransaction",
+          "name": "Finance & Accounts",
+          "icon": "৳৳",
+          "children": [
+            {"id": "Transactions","name": "💰 Transactions Ledger"},
+            {"id": "PaymentGateways","name": "💳 Payment Gateway Config"},
+            {"id": "TaxSettings","name": "🧾 Tax, VAT & GST Rules"},
+            {"id": "ExpenseManager","name": "📉 Expense & Cost Tracking"},
+            {"id": "Payouts","name": "💸 Vendor & Staff Payouts"},  
+            {
+            "id": "AdminStaffPayroll",
+            "name": "💰 Payroll & Commission",
+            "children": [
+              {
+                "id": "AdminPayrollDashboard",
+                "name": "📊 Payroll Dashboard"
+              },
+              {
+                "id": "AdminSalaryStructure",
+                "name": "📐 Salary Structure"
+              },
+              {
+                "id": "AdminEmployeeSalary",
+                "name": "💵 Employee Salary"
+              },
+              {
+                "id": "AdminCommissionManagement",
+                "name": "💹 Commission Management"
+              },
+              {
+                "id": "AdminBonusAllowances",
+                "name": "🎁 Bonus & Allowances"
+              },
+              {
+                "id": "AdminSalaryDeductions",
+                "name": "➖ Deductions"
+              },
+              {
+                "id": "AdminSalaryProcessing",
+                "name": "⚙️ Salary Processing"
+              },
+              {
+                "id": "AdminSalaryPayments",
+                "name": "🧾 Payment History"
+              },
+              {
+                "id": "AdminPayslips",
+                "name": "📃 Payslips"
+              },
+              {
+                "id": "AdminPayrollReports",
+                "name": "📈 Payroll Reports"
+              }
+            ]
+          }
+          ]
+        },
+        {
+          "id": "AdminStaffAccounts",
+          "name": "👤 Employee",
+          "children": [
+              {"id": "AdminEmployeeManagement","name": "📝 Employees Accounts list"},
+              {"id": "AdminStaffVerification","name": "🔍 Pending Verification"},
+              {"id": "AdminStaffActive","name": "🟢 Active Accounts"},
+              {"id": "AdminStaffSuspended","name": "⛔ Suspended Accounts"},
+              {"id": "AdminStaffSessions","name": "🔐 Login Sessions"},
+              {"id": "AdminEmployeeDirectory","name": "📒 Employee Directory"},
+              {"id": "AdminOfficerManagement","name": "🧑‍💼 Officer Management"},
+              {"id": "AdminSeniorOfficers","name": "🎖️ Senior Officers"},
+              {"id": "AdminEmployeeDocuments","name": "🗂️ Employee Documents"},
+              {"id": "AdminStaffRejected","name": "❌ Rejected Applications"},
+              {"id": "AdminAddEmployee","name": " ➕ Registration Applications"},
+              {"id": "Adminapprovalrequest","name": "✅ Accounts approval request"},
+              {"id": "AdminEmployeeCircular",
+              "name": "📣 Circular", 
+              "children": [
+                {"id": "AdminCircularApplication", "name": "📝 Apply for circular"},
+                {"id": "AdminAllApplicants", "name": "👥 All applicants"}
+              ]}
+          ]
+        },
+      {
+        "id": "AdminOfficeStructure","name": "🏢 Office Structure",
+        "children": [
+          {"id": "AdminOrganizationOverview","name": "🏛️ Organization Overview"},
+          {"id": "AdminOfficeLevels","name": "🪜 Office Levels"},
+          {"id": "AdminDepartments","name": "🏬 Departments"},
+          {"id": "AdminBranches","name": "📍 Branch Management"},
+          {"id": "AdminDesignations","name": "🪪 Designations & Positions"},
+          {"id": "AdminRanks","name": "🏅 Ranks Management"},
+          {"id": "AdminReportingHierarchy","name": "🌲 Reporting Hierarchy"},
+          {"id": "AdminTeamManagement","name": "👨‍👩‍👧‍👦 Team Management"}
+        ]
+      },
+      {
+        "id": "AdminStaffRoles",
+        "name": "🔑 Roles & Permissions",
+        "children": [
+          {
+            "id": "AdminStaffAllRoles",
+            "name": "🛡️ All Roles"
+          },
+          {
+            "id": "AdminStaffCreateRole",
+            "name": "➕ Create New Role"
+          },
+          {
+            "id": "AdminStaffAssignRoles",
+            "name": "👉 Assign Roles"
+          },
+          {
+            "id": "AdminStaffModulePermissions",
+            "name": "🧩 Module Permissions"
+          },
+          {
+            "id": "AdminStaffPageAccess",
+            "name": "📃 Page Access Control"
+          },
+          {
+            "id": "AdminStaffActionPermissions",
+            "name": "⚡ Action Permissions"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffAttendance",
+        "name": "🕒 Attendance & Leave",
+        "children": [
+          {
+            "id": "AdminAttendanceDashboard",
+            "name": "📊 Attendance Dashboard"
+          },
+          {
+            "id": "AdminDailyAttendance",
+            "name": "📅 Daily Attendance"
+          },
+          {
+            "id": "AdminMonthlyAttendance",
+            "name": "🗓️ Monthly Attendance"
+          },
+          {
+            "id": "AdminCheckInOut",
+            "name": "⏱️ Check In / Check Out"
+          },
+          {
+            "id": "AdminLateAbsence",
+            "name": "⚠️ Late & Absence"
+          },
+          {
+            "id": "AdminAttendanceCorrection",
+            "name": "✏️ Attendance Correction"
+          },
+          {
+            "id": "AdminLeaveApplications",
+            "name": "📩 Leave Applications"
+          },
+          {
+            "id": "AdminLeaveApproval",
+            "name": "✔️ Leave Approval"
+          },
+          {
+            "id": "AdminLeaveTypes",
+            "name": "🏖️ Leave Types & Balance"
+          },
+          {
+            "id": "AdminShiftSchedule",
+            "name": "🔄 Shift & Schedule"
+          }
+        ]
+      },
+
+      {
+        "id": "AdminStaffTaskAssignment",
+        "name": "📋 Task & Work Assignment",
+        "children": [
+          {
+            "id": "AdminAllStaffTasks",
+            "name": "📌 All Assigned Tasks"
+          },
+          {
+            "id": "AdminOrderAssignments",
+            "name": "🛍️ Order Task Assignment"
+          },
+          {
+            "id": "AdminProductAssignments",
+            "name": "📦 Product Task Assignment"
+          },
+          {
+            "id": "AdminSupportAssignments",
+            "name": "🎧 Customer Support Assignment"
+          },
+          {
+            "id": "AdminDepartmentTasks",
+            "name": "🏬 Department Task Assignment"
+          },
+          {
+            "id": "AdminTaskProgress",
+            "name": "⏳ Task Progress"
+          },
+          {
+            "id": "AdminTaskPerformance",
+            "name": "🏆 Task Performance"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffPerformance",
+        "name": "📈 Performance & Promotion",
+        "children": [
+          {
+            "id": "AdminPerformanceDashboard",
+            "name": "📊 Performance Dashboard"
+          },
+          {
+            "id": "AdminEmployeeEvaluation",
+            "name": "📝 Employee Evaluation"
+          },
+          {
+            "id": "AdminEmployeeKPI",
+            "name": "🎯 KPI & Targets"
+          },
+          {
+            "id": "AdminPromotionRequests",
+            "name": "⬆️ Promotion Requests"
+          },
+          {
+            "id": "AdminSalaryIncrement",
+            "name": "📈 Salary Increment"
+          },
+          {
+            "id": "AdminDepartmentTransfer",
+            "name": "🔀 Department Transfer"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffRequests",
+        "name": "📨 Employee Requests",
+        "children": [
+          {
+            "id": "AdminAllEmployeeRequests",
+            "name": "📥 All Requests"
+          },
+          {
+            "id": "AdminProfileUpdateRequests",
+            "name": "🪪 Profile Update Requests"
+          },
+          {
+            "id": "AdminPermissionRequests",
+            "name": "🔓 Permission Requests"
+          },
+          {
+            "id": "AdminSalaryRequests",
+            "name": "💳 Salary Requests"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffRecruitment",
+        "name": "📝 Recruitment & Exit",
+        "children": [
+          {
+            "id": "AdminJobVacancies",
+            "name": "📢 Job Vacancies"
+          },
+          {
+            "id": "AdminCandidateApplications",
+            "name": "📄 Candidate Applications"
+          },
+          {
+            "id": "AdminInterviewManagement",
+            "name": "🎤 Interview Management"
+          },
+          {
+            "id": "AdminResignationRequests",
+            "name": "👋 Resignation Requests"
+          },
+          {
+            "id": "AdminTermination",
+            "name": "🚫 Termination Management"
+          },
+          {
+            "id": "AdminExitInterviews",
+            "name": "🚪 Exit Interviews"
+          },
+          {
+            "id": "AdminFinalSettlement",
+            "name": "🤝 Final Settlement"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffCommunication",
+        "name": "📢 Staff Communication",
+        "children": [
+          {
+            "id": "AdminStaffAnnouncements",
+            "name": "📣 Official Announcements"
+          },
+          {
+            "id": "AdminDepartmentNotices",
+            "name": "📌 Department Notices"
+          },
+          {
+            "id": "AdminInternalMessages",
+            "name": "✉️ Internal Messages"
+          },
+          {
+            "id": "AdminStaffMeetings",
+            "name": "🗓️ Meeting Schedule"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffReports",
+        "name": "📊 Staff Reports & Analytics",
+        "children": [
+          {
+            "id": "AdminEmployeeReports",
+            "name": "📋 Employee Reports"
+          },
+          {
+            "id": "AdminDepartmentReports",
+            "name": "🏬 Department Reports"
+          },
+          {
+            "id": "AdminAttendanceReports",
+            "name": "🕒 Attendance Reports"
+          },
+          {
+            "id": "AdminCommissionReports",
+            "name": "💹 Commission Reports"
+          },
+          {
+            "id": "AdminStaffPerformanceReports",
+            "name": "📈 Performance Reports"
+          }
+        ]
+      },
+      {
+        "id": "AdminStaffSettings",
+        "name": "⚙️ Staff Settings",
+        "children": [
+          {
+            "id": "AdminEmployeeIDSettings",
+            "name": "🔢 Employee ID Settings"
+          },
+          {
+            "id": "AdminStaffRegistrationSettings",
+            "name": "🧾 Registration Settings"
+          },
+          {
+            "id": "AdminStaffAttendanceSettings",
+            "name": "⏱️ Attendance Settings"
+          },
+          {
+            "id": "AdminStaffPayrollSettings",
+            "name": "💰 Payroll Settings"
+          },
+          {
+            "id": "AdminStaffApprovalWorkflow",
+            "name": "🔀 Approval Workflow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VendorManagement",
+    "name": "Seller / Multi-Vendor",
+    "icon": "🤝",
+    "children": [
+      {"id": "VendorList","name": "📋 Approved Vendors"},
+      {"id": "VendorRequests","name": "⏳ Pending Approvals"},
+      {"id": "VendorCommissions","name": "💰 Commission & Payouts"},
+      {"id": "VendorStores","name": "🏪 Store Settings"}
+    ]
+  },
+  {
+    "id": "Customer",
+    "name": "User & CRM",
+    "icon": "👥",
+    "children": [
+      {"id": "AdminCustomers","name": "👤 Customer Directory"},
+      {"id": "CustomerGroups","name": "👥 Segments & Tiers (VIP)"},
+      {"id": "CustomerWallet","name": "🪙 Wallet & Loyalty Points"},
+      {"id": "Wishlists","name": "❤️ Customer Wishlists"},
+      {"id": "CustomerAudioAnnouncement","name": "🔊 Site Audio Announcement"}
+    ]
+  },
+  {
+    "id": "Marketing",
+    "name": "Marketing & Promotions",
+    "icon": "📢",
+    "children": [
+      {"id": "Coupons","name": "🎟️ Coupons, Vouchers & Deals"},
+      {"id": "FlashSales","name": "⚡ Flash Sales & Campaigns"},
+      {"id": "EmailSMS","name": "✉️ Automated Email & SMS"},
+      {"id": "AffiliateProgram","name": "🔗 Affiliate & Referrals"},
+      {"id": "AdminHeroSlides","name": "🖼️ Campaign banners"},
+      {"id": "AdminGifts","name": "🎁 Gift offers"}
+    ]
+  },
+  {
+    "id": "Shipping",
+    "name": "Shipping & Logistics",
+    "icon": "🚚",
+    "children": [
+      {"id": "ShippingZones","name": "🌍 Delivery Zones & Rates"},
+      {"id": "CourierAPI","name": "📦 Courier Partner API (Steadfast/Redx)"},
+      {"id": "DeliveryAgents","name": "🛵 Delivery Riders Assignment"}
+    ]
+  },
+  {
+    "id": "CMS",
+    "name": "Content & Design (CMS)",
+    "icon": "🎨",
+    "children": [
+      {"id": "StaticPages","name": "📄 Pages (About, Terms, etc.)"},
+      {"id": "Blogs","name": "✍️ Articles & Blog Posts"},
+      {"id": "MediaLibrary","name": "📁 Media & Asset Library"},
+      {"id": "ThemeCustomizer","name": "🎨 Theme & Layout Builder"}
+    ]
+  },
+  {
+    "id": "SupportReviews",
+    "name": "Support & Reputation",
+    "icon": "💬",
+    "children": [
+      {"id": "ProductReviews","name": "⭐ Product Ratings & Reviews"},
+      {"id": "LiveChat","name": "💬 Live Chat"}
+    ]
+  }
+]

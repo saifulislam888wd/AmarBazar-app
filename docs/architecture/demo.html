@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warm Glass Lock Screen</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+
+
+
+:root{
+  --glass:rgba(0, 0, 0, 0.1);
+  --glass-strong:rgba(235,205,191,.27);
+  --backdrop-filter: blur(0.5px) saturate(150%);
+  --line:rgba(255,239,229,.34);
+  --text:#fff8f4;
+}
+
+
+
+
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, "Noto Sans Bengali", sans-serif;
+  color: var(--text);
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15,12,14,.30),
+      rgba(35,20,20,.20) 48%,
+      rgba(10,18,18,.38)
+    ),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85")
+    center center / cover no-repeat fixed;
+  position: relative;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.34),
+    transparent 30%,
+    rgba(26,15,15,.12) 68%,
+    rgba(0,0,0,.22)
+  );
+}
+
+.screen {
+  position: relative;
+  width: min(100%,520px);
+  min-height: 100svh;
+  margin: auto;
+  padding: 22px 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  padding: 0 8px;
+}
+
+.island {
+  width: 120px;
+  height: 34px;
+  border-radius: 30px;
+  background: rgba(0,0,0,.88);
+  border: 1px solid rgba(255,255,255,.07);
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+}
+
+.date {
+  margin: 48px 0 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+  text-shadow: 0 2px 10px #261b19;
+}
+
+.clock {
+  font-size: clamp(104px,29vw,190px);
+  font-weight: 300;
+  line-height: .98;
+  letter-spacing: -8px;
+  text-align: center;
+  margin: 12px -5px 22px;
+  color: rgba(255,244,237,.18);
+  -webkit-text-stroke: 1.5px rgba(255,241,232,.48);
+  text-shadow: 0 7px 22px rgba(0,0,0,.24);
+}
+
+/* Glass Effect */
+.notice,
+.heading {
+  backdrop-filter: var(--backdrop-filter);
+  -webkit-backdrop-filter: var(--backdrop-filter);
+}
+
+.notice {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 27px;
+  backdrop-filter: var(--backdrop-filter);
+  padding: 15px 17px;
+  margin: 7px 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    0 8px 24px rgba(25,13,12,.12);
+}
+
+.notice.top {
+  margin-bottom: 17px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 500;
+  margin: 4px 2px 9px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.2);
+}
+
+.close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-size: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.app {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.88);
+  color: #3d302d;
+  font-size: 18px;
+  font-weight: 700;
+  flex: none;
+}
+
+.info {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sub {
+  font-size: 14px;
+  margin-top: 3px;
+  color: rgba(255,248,244,.86);
+}
+
+.time {
+  font-size: 12px;
+  color: rgba(255,248,244,.72);
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.bottom {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px 0;
+}
+
+.round {
+  width: 66px;
+  height: 66px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--glass-strong);
+  backdrop-filter: var(--backdrop-filter);
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.profile {
+  font-size: 14px;
+  text-shadow: 0 2px 8px #30201c;
+}
+
+.home {
+  height: 5px;
+  width: 120px;
+  border-radius: 9px;
+  background: #fff;
+  margin: 28px auto 0;
+  box-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+
+@media(min-width:600px) {
+  .screen {
+    min-height: 900px;
+  }
+
+  .clock {
+    font-size: 180px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="screen">
+
+  <div class="status">
+    <span>10:34</span>
+    <span>▮▮▮　◉　73%</span>
+  </div>
+
+  <div class="island"></div>
+
+  <div class="date">
+    Tue 8　 ▪ ▬▬▬▬▬▬▬
+  </div>
+
+  <div class="clock" id="clock">
+    10:34
+  </div>
+
+  <section class="notice top">
+    <div class="row">
+      <div class="app">♪</div>
+      <div class="info">
+        <div class="name">TikTok</div>
+        <div class="sub">Notification</div>
+      </div>
+      <div class="time">7m ago</div>
+    </div>
+  </section>
+
+  <div class="heading">
+    <span>Notification Centre</span>
+    <span class="close">×</span>
+  </div>
+
+  <section class="notice">
+    <div class="row">
+      <div class="app">M</div>
+      <div class="info">
+        <div class="name">Messenger</div>
+        <div class="sub">2 Notifications</div>
+      </div>
+      <div class="time">30m ago</div>
+    </div>
+  </section>
+
+  <section class="notice">
+    <div class="row">
+      <div class="app">◉</div>
+      <div class="info">
+        <div class="name">বাহফল ভাই</div>
+        <div class="sub">Notification</div>
+      </div>
+      <div class="time">1h ago</div>
+    </div>
+  </section>
+
+  <section class="notice">
+    <div class="row">
+      <div class="app">⌁</div>
+      <div class="info">
+        <div class="name">CapCut</div>
+        <div class="sub">Notification</div>
+      </div>
+      <div class="time">1h ago</div>
+    </div>
+  </section>
+
+  <section class="notice">
+    <div class="row">
+      <div class="app">▶</div>
+      <div class="info">
+        <div class="name">My Robi</div>
+        <div class="sub">Notification</div>
+      </div>
+      <div class="time">Yesterday</div>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <div class="round">▣</div>
+    <div class="profile">♟ Personal</div>
+    <div class="round">◉</div>
+  </div>
+
+  <div class="home"></div>
+
+</main>
+
+<script>
+function tick() {
+  const d = new Date();
+
+  document.getElementById('clock').textContent =
+    d.toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+}
+
+tick();
+setInterval(tick, 1000);
+</script>
+
+</body>
+</html>

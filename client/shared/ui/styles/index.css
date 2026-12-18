@@ -1,0 +1,7 @@
+/* client\shared\ui\styles\index.css */
+
+@import "./reset.css";
+@import "./variables.css";
+@import "./typography.css";
+@import "./utilities.css";
+@import "./global.css";

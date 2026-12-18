@@ -1,0 +1,30 @@
+
+{
+  "name": "client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "workspaces": [
+    "admin",
+    "customer",
+    "seller",
+    "employee",
+    "shared"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev --workspace=admin",
+    "dev:customer": "npm run dev --workspace=customer",
+    "dev:seller": "npm run dev --workspace=seller",
+    "dev:employee": "npm run dev --workspace=employee",
+
+    "build:admin": "npm run build --workspace=admin",
+    "build:customer": "npm run build --workspace=customer",
+    "build:seller": "npm run build --workspace=seller",
+    "build:employee": "npm run build --workspace=employee"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
