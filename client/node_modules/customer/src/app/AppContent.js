@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { brandAPI, categoryAPI, productAPI, wishlistAPI } from '../services/apiService';
@@ -96,21 +97,15 @@ const getNavigationStorageKey = (user) => (
 
 const getTabFromUrl = () => {
   if (typeof window === 'undefined') return '';
-  if (window.location.pathname.replace(/\/+$/, '') === '/cart') return 'cart';
   return new URLSearchParams(window.location.search).get('tab') || '';
 };
 
 const setTabInUrl = (tab, method = 'pushState') => {
   if (typeof window === 'undefined') return;
   const url = new URL(window.location.href);
-  if (tab === 'cart') {
-    url.pathname = '/cart';
-    url.searchParams.delete('tab');
-  } else {
-    if (url.pathname.replace(/\/+$/, '') === '/cart') url.pathname = '/';
-    if (tab) url.searchParams.set('tab', tab);
-    else url.searchParams.delete('tab');
-  }
+  if (url.pathname.replace(/\/+$/, '') === '/cart') url.pathname = '/';
+  if (tab) url.searchParams.set('tab', tab);
+  else url.searchParams.delete('tab');
   window.history[method]({ ...(window.history.state || {}), appTab: tab || '' }, '', url);
 };
 
@@ -179,8 +174,43 @@ const AppContent = () => {
   };
   const [sharedProductId, setSharedProductId] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [productDetailsModal, setProductDetailsModal] = useState(null);
   const [selectedGift, setSelectedGift] = useState(null);
   const sessionId = getWishlistSessionId();
+
+  useEffect(() => {
+    if (activeTab.startsWith('product-details-') && !productDetailsModal) {
+      const productRoute = activeTab.replace('product-details-', '');
+      const productId = productRoute.split('?')[0];
+      if (productId) setProductDetailsModal({ productId, product: selectedProduct });
+    }
+  }, [activeTab, productDetailsModal, selectedProduct]);
+
+  const closeProductDetailsModal = useCallback(() => {
+    setProductDetailsModal(null);
+    setSharedProductId('');
+    const url = new URL(window.location.href);
+    url.searchParams.delete('product');
+    window.history.replaceState(
+      { ...(window.history.state || {}), appTab: activeTab, productId: '' },
+      '',
+      url
+    );
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (!productDetailsModal) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') closeProductDetailsModal();
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [productDetailsModal, closeProductDetailsModal]);
 
   const activeCategoryId = getCategoryIdFromTab(
     activeTab,
@@ -310,8 +340,26 @@ const AppContent = () => {
   }, []);
 
   useEffect(() => {
+    if (typeof window !== 'undefined'
+      && window.location.pathname.replace(/\/+$/, '') === '/cart') {
+      const url = new URL(window.location.href);
+      url.pathname = '/';
+      window.history.replaceState(
+        { ...(window.history.state || {}), appTab: 'home' },
+        '',
+        url
+      );
+    }
     const updateSharedProduct = () => {
-      setSharedProductId(new URLSearchParams(window.location.search).get('product') || '');
+      const productId = new URLSearchParams(window.location.search).get('product') || '';
+      setSharedProductId(productId);
+      if (isValidProductId(productId)) {
+        setProductDetailsModal((current) => current?.productId === productId
+          ? current
+          : { productId, product: null });
+      } else {
+        setProductDetailsModal(null);
+      }
     };
 
     updateSharedProduct();
@@ -391,8 +439,15 @@ const AppContent = () => {
     if (!productId) return;
 
     setSelectedProduct(product);
-    navigateTo(`product-details-${productId}`);
-  }, [navigateTo]);
+    setProductDetailsModal({ productId: String(productId), product });
+    const url = new URL(window.location.href);
+    url.searchParams.set('product', String(productId));
+    window.history.pushState(
+      { ...(window.history.state || {}), appTab: activeTab, productId: String(productId) },
+      '',
+      url
+    );
+  }, [activeTab]);
 
   const openGiftDetails = useCallback((gift) => {
     const giftId = gift?._id || gift?.id;
@@ -564,7 +619,7 @@ const AppContent = () => {
   }), [products, productFilters]);
 
   // যদি ট্যাবটি 'product-details-[id]' হয়, তবে সরাসরি ProductDetails কম্পোনেন্ট রেন্ডার হবে
-  if (activeTab.startsWith('product-details-') || activeTab.startsWith('gift-details-') || sharedProductIsValid) {
+  if (activeTab.startsWith('gift-details-')) {
     const isGiftDetails = activeTab.startsWith('gift-details-');
     const productRoute = activeTab.replace('product-details-', '');
     const [productRouteId, productRouteQuery = ''] = productRoute.split('?');
@@ -620,6 +675,47 @@ const AppContent = () => {
           onOpenGift={openGiftDetails}
         />}
       </MasterLayout>
+
+      {productDetailsModal && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              closeProductDetailsModal();
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Product details"
+            className="relative flex max-h-[calc(100dvh-1rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={closeProductDetailsModal}
+              className="absolute right-3 top-3 z-[130] flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-xl font-bold text-slate-600 shadow-lg transition hover:bg-slate-100 hover:text-orange-600"
+              aria-label="Close product details"
+            >
+              ×
+            </button>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <ProductDetails
+                key={productDetailsModal.productId}
+                product={productDetailsModal.product
+                  && String(productDetailsModal.product._id || productDetailsModal.product.id) === productDetailsModal.productId
+                  ? productDetailsModal.product
+                  : undefined}
+                productId={productDetailsModal.productId}
+                addToCart={addToCart}
+                onClose={closeProductDetailsModal}
+              />
+            </div>
+          </section>
+        </div>,
+        document.body
+      )}
 
       {showAuthModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-slate-950/65 p-4 backdrop-blur-sm">

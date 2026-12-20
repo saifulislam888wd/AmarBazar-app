@@ -58,7 +58,7 @@ export default function HomeProductSections({
         </div>
       )}
       {popularProducts.length > 0 && (
-        <section className="mt-10 rounded-2xl border border-white/20 bg-slate-100/0 p-4 shadow-[0_0_15px_rgba(255,255,255,0.6)] backdrop-blur-xl">
+        <section className="rounded-xl border border-white/0 bg-slate-100/0 p-2 shadow-[0_0_15px_rgba(255,255,255,0.6)] backdrop-blur-[2px]">
           <article className="relative">
             <SwiperSectionWithArrows
                 title="Popular Products"
@@ -209,6 +209,7 @@ export default function HomeProductSections({
             )}
           </article>
         </section>
+        
       )}
 
 

@@ -683,18 +683,18 @@ const renderTree = (nodes, level = 0, parentId = null) => {
                   >
                     <GripVertical size={14} />
                   </button>
+                  
                   {/* 🔹 ব্র্যান্ডের মতো Active / Hide টগল সুইচ */}
                   <SwitchButton
                     checked={isActive}
                     disabled={togglingCategoryId === node.id}
-                    onChange={() => handleToggleActive(node)}
-                    label={`Toggle visibility for ${node.name}`}
+                    onChange={() => handleToggleActive(node)}                    
                     title={
                       isActive
-                        ? "Active আছে — ক্লিক করলে Hide হবে"
-                        : "Hidden আছে — ক্লিক করলে Active হবে"
+                        ? "Active"
+                        : "Hidden"
                     }
-                    size="sm"
+                    size="xl"
                     color="indigo"
                     className="mr-1"
                   />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import BaseLayout from '../../../shared/ui/layouts/BaseLayout/BaseLayout';
 import Header from './Header';
 import Sidebar from './Sidebar/Sidebar';
@@ -27,28 +27,18 @@ const MasterLayout = ({
 }) => {
   const [isCartPinned, setIsCartPinned] = useState(false);
   const { isCartOpen, setIsCartOpen } = useCart();
-  const returnTabRef = useRef('home');
-
-  useEffect(() => {
-    if (activeTab === 'cart') setIsCartOpen(true);
-  }, [activeTab, setIsCartOpen]);
 
   const toggleCart = () => {
     if (isCartOpen) {
       setIsCartOpen(false);
-      if (activeTab === 'cart') setActiveTab(returnTabRef.current || 'home');
       return;
     }
-
-    if (activeTab !== 'cart') returnTabRef.current = activeTab || 'home';
     setIsCartOpen(true);
-    setActiveTab('cart');
   };
 
   const closeCart = () => {
     setIsCartOpen(false);
     setIsCartPinned(false);
-    if (activeTab === 'cart') setActiveTab(returnTabRef.current || 'home');
   };
 
   const handlePinToggle = () => {
