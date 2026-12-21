@@ -143,18 +143,6 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
     return minPrice === maxPrice ? minPrice : null;
   }, [colorVariants]);
 
-  const colorPriceLabel = useMemo(() => {
-    const prices = colorVariants
-      .map((item) => Number(item.price))
-      .filter((price) => Number.isFinite(price) && price >= 0);
-    if (!prices.length) return '';
-    const minPrice = Math.min(...prices);
-    const maxPrice = Math.max(...prices);
-    return minPrice === maxPrice
-      ? `৳${minPrice.toLocaleString('en-BD')}`
-      : `৳${minPrice.toLocaleString('en-BD')} - ৳${maxPrice.toLocaleString('en-BD')}`;
-  }, [colorVariants]);
-
   const getVariantStock = (items) => {
     const totalRawStock = (items || []).reduce(
       (total, item) => total + (Number(item.stock) || 0),
@@ -295,7 +283,20 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
           {/* Main Cube Slider */}
           <div className="relative aspect-[4/3] h-auto w-full max-w-full overflow-hidden rounded-2xl border border-white/70 bg-white/35 shadow-inner shadow-white/40 backdrop-blur-xl sm:aspect-auto sm:h-96">
             {show3DView ? (
-              <Product3DView embedded onClose={() => setShow3DView(false)} />
+              <Product3DView
+                embedded
+                coverImage={
+                  (
+                    images[selectedImage]?.type === 'image'
+                      ? images[selectedImage].url
+                      : images.find((item) => item.type === 'image')?.url
+                  ) ||
+                  product?.image_url ||
+                  product?.images?.[0] ||
+                  ''
+                }
+                onClose={() => setShow3DView(false)}
+              />
             ) : (
               <EffectCubeSlider
                 slides={images}

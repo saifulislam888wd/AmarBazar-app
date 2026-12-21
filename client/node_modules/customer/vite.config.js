@@ -25,6 +25,11 @@ const transformJsxInJs = () => ({
 export default defineConfig({
   envPrefix: ["VITE_", "NEXT_PUBLIC_"],
   plugins: [react(), transformJsxInJs(), tailwindcss()],
+  optimizeDeps: {
+    rolldownOptions: {
+      plugins: [transformJsxInJs()],
+    },
+  },
   resolve: {
     alias: {
       "next/link": path.join(currentDir, "src/compat/NextLink.jsx"),

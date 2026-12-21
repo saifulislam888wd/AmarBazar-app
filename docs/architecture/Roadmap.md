@@ -1,6 +1,6 @@
 
 cd client
-npm run dev:admin
+npm run dev
 
 cd client
 npm run dev:customer

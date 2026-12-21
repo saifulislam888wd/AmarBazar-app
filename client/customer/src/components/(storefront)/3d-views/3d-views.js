@@ -1,9 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-export default function App({ embedded = false, onClose }) {
+export default function App({ embedded = false, coverImage = '', imageUrl = '' }) {
   const containerRef = useRef(null);
+  const posterMatRef = useRef(null);
+  const sideMatRef = useRef(null);
+  const posterTextureRef = useRef(null);
+  const productModelRef = useRef(null);
+  const selectedImageUrl = coverImage || imageUrl;
 
   // Refs to store Three.js instances for clean updates without re-creating the scene
   const shirtMatRef = useRef(null);
@@ -15,8 +20,6 @@ export default function App({ embedded = false, onClose }) {
   const cameraRef = useRef(null);
 
   // React state for UI controls
-  const [shirtColor, setShirtColor] = useState('#556b4f');
-  const [pantsColor, setPantsColor] = useState('#26384d');
   const [showGrid, setShowGrid] = useState(true);
   const [wireframe, setWireframe] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
@@ -126,95 +129,34 @@ export default function App({ embedded = false, onClose }) {
       return m;
     }
 
-    // Build 3D Human Group
-    const human = new THREE.Group();
-    human.position.y = 0.06;
+    // 3D product slab: the selected detail-page image is wrapped around a real depth model.
+    const posterMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.72,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+    });
+    posterMatRef.current = posterMat;
 
-    // Head & Hair
-    const head = makePart(new THREE.SphereGeometry(0.14, 32, 32), skinMat, 0, 1.66, 0);
-    head.scale.set(0.92, 1.08, 0.96);
-    human.add(head);
-
-    const hair = makePart(
-      new THREE.SphereGeometry(0.143, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.56),
-      hairMat,
+    const sideMat = new THREE.MeshStandardMaterial({
+      color: 0xdbe3ea,
+      roughness: 0.62,
+      metalness: 0.08,
+      side: THREE.DoubleSide,
+    });
+    sideMatRef.current = sideMat;
+    const productModel = makePart(
+      new THREE.BoxGeometry(2.24, 2.24, 0.18),
+      [sideMat, sideMat, sideMat, sideMat, posterMat, sideMat],
       0,
-      1.68,
-      -0.01
+      1.18,
+      0
     );
-    hair.scale.set(0.95, 1.06, 0.98);
-    human.add(hair);
-
-    // Eyes
-    human.add(makePart(new THREE.SphereGeometry(0.014, 12, 12), eyeMat, -0.045, 1.67, 0.122));
-    human.add(makePart(new THREE.SphereGeometry(0.014, 12, 12), eyeMat, 0.045, 1.67, 0.122));
-
-    // Neck
-    human.add(makePart(new THREE.CylinderGeometry(0.052, 0.06, 0.11, 20), skinMat, 0, 1.51, 0));
-
-    // Torso (White inner T-shirt + Olive Overshirt panels)
-    human.add(makePart(new THREE.BoxGeometry(0.32, 0.52, 0.19), innerMat, 0, 1.22, 0.005));
-    human.add(makePart(new THREE.BoxGeometry(0.14, 0.54, 0.21), shirtMat, -0.115, 1.22, 0));
-    human.add(makePart(new THREE.BoxGeometry(0.14, 0.54, 0.21), shirtMat, 0.115, 1.22, 0));
-    human.add(makePart(new THREE.BoxGeometry(0.36, 0.54, 0.08), shirtMat, 0, 1.22, -0.07));
-    human.add(
-      makePart(
-        new THREE.CylinderGeometry(0.085, 0.11, 0.06, 20, 1, true, Math.PI * 0.15, Math.PI * 1.7),
-        shirtMat,
-        0,
-        1.49,
-        0
-      )
-    );
-
-    // Arms & Hands
-    [-1, 1].forEach((side) => {
-      human.add(makePart(new THREE.SphereGeometry(0.075, 20, 20), shirtMat, side * 0.23, 1.42, 0));
-
-      const upperArm = makePart(
-        new THREE.CylinderGeometry(0.058, 0.05, 0.3, 20),
-        shirtMat,
-        side * 0.245,
-        1.26,
-        0
-      );
-      upperArm.rotation.z = side * 0.08;
-      human.add(upperArm);
-
-      const lowerArm = makePart(
-        new THREE.CylinderGeometry(0.048, 0.042, 0.26, 20),
-        shirtMat,
-        side * 0.265,
-        1.0,
-        0.01
-      );
-      lowerArm.rotation.z = side * 0.05;
-      human.add(lowerArm);
-
-      const hand = makePart(
-        new THREE.SphereGeometry(0.042, 16, 16),
-        skinMat,
-        side * 0.275,
-        0.85,
-        0.015
-      );
-      hand.scale.set(0.8, 1.25, 0.65);
-      human.add(hand);
-    });
-
-    // Pelvis / Belt area
-    human.add(makePart(new THREE.BoxGeometry(0.33, 0.14, 0.2), pantsMat, 0, 0.9, 0));
-
-    // Legs & Shoes
-    [-1, 1].forEach((side) => {
-      const x = side * 0.095;
-      human.add(makePart(new THREE.CylinderGeometry(0.082, 0.068, 0.4, 20), pantsMat, x, 0.65, 0));
-      human.add(makePart(new THREE.CylinderGeometry(0.066, 0.052, 0.4, 20), pantsMat, x, 0.26, 0));
-      human.add(makePart(new THREE.BoxGeometry(0.105, 0.075, 0.22), shoeMat, x, 0.055, 0.04));
-      human.add(makePart(new THREE.BoxGeometry(0.11, 0.025, 0.23), soleMat, x, 0.012, 0.04));
-    });
-
-    scene.add(human);
+    productModel.rotation.y = -0.18;
+    productModel.castShadow = true;
+    productModel.receiveShadow = true;
+    productModelRef.current = productModel;
+    scene.add(productModel);
 
     // Resize handler
     const handleResize = () => {
@@ -242,27 +184,14 @@ export default function App({ embedded = false, onClose }) {
       window.removeEventListener('resize', handleResize);
       controls.dispose();
       geometries.forEach((geo) => geo.dispose());
-      [...allMaterials, pedestalMat, eyeMat].forEach((mat) => mat.dispose());
+      posterTextureRef.current?.dispose();
+      [...allMaterials, pedestalMat, eyeMat, posterMat, sideMat].forEach((mat) => mat.dispose());
       renderer.dispose();
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
     };
   }, []);
-
-  // Update shirt color via ref
-  useEffect(() => {
-    if (shirtMatRef.current) {
-      shirtMatRef.current.color.set(shirtColor);
-    }
-  }, [shirtColor]);
-
-  // Update pants color via ref
-  useEffect(() => {
-    if (pantsMatRef.current) {
-      pantsMatRef.current.color.set(pantsColor);
-    }
-  }, [pantsColor]);
 
   // Update grid & pedestal visibility via ref
   useEffect(() => {
@@ -275,6 +204,8 @@ export default function App({ embedded = false, onClose }) {
     allMaterialsRef.current.forEach((mat) => {
       mat.wireframe = wireframe;
     });
+    if (posterMatRef.current) posterMatRef.current.wireframe = wireframe;
+    if (sideMatRef.current) sideMatRef.current.wireframe = wireframe;
   }, [wireframe]);
 
   // Update autoRotate via ref
@@ -284,6 +215,58 @@ export default function App({ embedded = false, onClose }) {
       controlsRef.current.autoRotateSpeed = 2.0;
     }
   }, [autoRotate]);
+
+  useEffect(() => {
+    if (!posterMatRef.current) return undefined;
+
+    if (!selectedImageUrl) {
+      if (posterTextureRef.current) {
+        posterTextureRef.current.dispose();
+        posterTextureRef.current = null;
+      }
+      posterMatRef.current.map = null;
+      posterMatRef.current.needsUpdate = true;
+      return undefined;
+    }
+
+    let cancelled = false;
+    const textureLoader = new THREE.TextureLoader();
+    textureLoader.load(selectedImageUrl, (texture) => {
+      if (cancelled) {
+        texture.dispose();
+        return;
+      }
+
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = 8;
+      if (posterTextureRef.current) {
+        posterTextureRef.current.dispose();
+      }
+      posterTextureRef.current = texture;
+      if (posterMatRef.current) {
+        posterMatRef.current.map = texture;
+        posterMatRef.current.needsUpdate = true;
+      }
+
+      if (productModelRef.current && texture.image) {
+        const imageWidth = texture.image.naturalWidth || texture.image.width || 1;
+        const imageHeight = texture.image.naturalHeight || texture.image.height || 1;
+        const aspect = imageWidth / imageHeight;
+        const maxSize = 2.36;
+        const width = aspect >= 1 ? maxSize : maxSize * aspect;
+        const height = aspect >= 1 ? maxSize / aspect : maxSize;
+        const depth = Math.max(0.16, Math.min(0.32, width * 0.08));
+
+        const oldGeometry = productModelRef.current.geometry;
+        productModelRef.current.geometry = new THREE.BoxGeometry(width, height, depth);
+        oldGeometry.dispose();
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedImageUrl]);
 
   // Reset camera position & target
   const handleResetCamera = () => {
@@ -418,31 +401,11 @@ export default function App({ embedded = false, onClose }) {
         <h3>3D Orbit Viewer</h3>
         <div className="info-row">
           <span>Model:</span>
-          <span>Casual Male</span>
+          <span>3D Product Image</span>
         </div>
         <div className="info-row">
           <span>View:</span>
           <span>Full 360°</span>
-        </div>
-
-        <div className="control-group">
-          <label>পোশাকের রঙ পরিবর্তন</label>
-          <div className="color-row">
-            <span>শার্ট/জ্যাকেট:</span>
-            <input
-              type="color"
-              value={shirtColor}
-              onChange={(e) => setShirtColor(e.target.value)}
-            />
-          </div>
-          <div className="color-row">
-            <span>প্যান্ট (Jeans):</span>
-            <input
-              type="color"
-              value={pantsColor}
-              onChange={(e) => setPantsColor(e.target.value)}
-            />
-          </div>
         </div>
 
         <div className="btn-row">
