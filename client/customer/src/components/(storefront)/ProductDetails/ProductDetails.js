@@ -295,6 +295,9 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
                   product?.images?.[0] ||
                   ''
                 }
+                images={images
+                  .filter((item) => item.type === 'image' && item.url)
+                  .map((item) => item.url)}
                 onClose={() => setShow3DView(false)}
               />
             ) : (

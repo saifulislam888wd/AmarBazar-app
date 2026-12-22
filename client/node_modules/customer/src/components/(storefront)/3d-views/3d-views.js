@@ -2,25 +2,45 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-export default function App({ embedded = false, coverImage = '', imageUrl = '' }) {
+const toTextureUrl = (url) => {
+  if (!url) return '';
+  if (!url.includes('/storage/')) return url;
+
+  const apiBase = import.meta.env.NEXT_PUBLIC_API_BASE_URL
+    || import.meta.env.VITE_API_BASE_URL
+    || 'http://localhost:8000/api';
+  const apiOrigin = apiBase.replace(/\/api\/?$/, '');
+  const storagePath = url.split('/storage/', 2)[1];
+  return `${apiOrigin}/api/storage/${storagePath}`;
+};
+
+export default function App({ embedded = false, coverImage = '', imageUrl = '', images = [] }) {
   const containerRef = useRef(null);
   const posterMatRef = useRef(null);
   const sideMatRef = useRef(null);
-  const posterTextureRef = useRef(null);
+  const faceMatsRef = useRef([]);
+  const faceTexturesRef = useRef([]);
   const productModelRef = useRef(null);
-  const selectedImageUrl = coverImage || imageUrl;
+  const productImageUrls = Array.isArray(images)
+    ? [...new Set(images.filter((url) => typeof url === 'string' && url.trim()).map((url) => url.trim()))]
+    : [];
+  const productImageUrlsKey = JSON.stringify(productImageUrls);
+  const fallbackImageUrl = productImageUrls[0] || coverImage || imageUrl;
+  const [activeImageUrl, setActiveImageUrl] = useState(fallbackImageUrl);
+  const selectedImageUrl = activeImageUrl || coverImage || imageUrl;
+
+  useEffect(() => {
+    setActiveImageUrl(coverImage || imageUrl || productImageUrls[0] || '');
+  }, [coverImage, imageUrl, productImageUrlsKey]);
 
   // Refs to store Three.js instances for clean updates without re-creating the scene
   const shirtMatRef = useRef(null);
   const pantsMatRef = useRef(null);
   const allMaterialsRef = useRef([]);
-  const gridRef = useRef(null);
-  const pedestalRef = useRef(null);
   const controlsRef = useRef(null);
   const cameraRef = useRef(null);
 
   // React state for UI controls
-  const [showGrid, setShowGrid] = useState(true);
   const [wireframe, setWireframe] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
 
@@ -31,8 +51,8 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1e2631);
-    scene.fog = new THREE.Fog(0x1e2631, 10, 26);
+    scene.background = null;
+    scene.fog = null;
 
     const initialSize = container.getBoundingClientRect();
     const camera = new THREE.PerspectiveCamera(
@@ -46,7 +66,8 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
     camera.position.set(0, 1.2, 4.5);
     cameraRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);
     renderer.setSize(initialSize.width || 400, initialSize.height || 384);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -86,24 +107,6 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
     bottomLight.position.set(0, -5, 2);
     scene.add(bottomLight);
 
-    // Floor Grid & Pedestal
-    const grid = new THREE.GridHelper(24, 24, 0x475569, 0x2c3645);
-    scene.add(grid);
-    gridRef.current = grid;
-
-    const pedestalGeo = new THREE.CylinderGeometry(1.1, 1.15, 0.06, 64);
-    const pedestalMat = new THREE.MeshStandardMaterial({
-      color: 0x3b4452,
-      roughness: 0.7,
-      metalness: 0.1,
-      side: THREE.DoubleSide,
-    });
-    const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
-    pedestal.position.y = 0.03;
-    pedestal.receiveShadow = true;
-    scene.add(pedestal);
-    pedestalRef.current = pedestal;
-
     // Materials
     const skinMat = new THREE.MeshStandardMaterial({ color: 0xd9a07b, roughness: 0.65 });
     const hairMat = new THREE.MeshStandardMaterial({ color: 0x1a1614, roughness: 0.9 });
@@ -119,7 +122,7 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
     const allMaterials = [skinMat, hairMat, shirtMat, innerMat, pantsMat, shoeMat, soleMat];
     allMaterialsRef.current = allMaterials;
 
-    const geometries = [pedestalGeo];
+    const geometries = [];
     function makePart(geo, mat, x = 0, y = 0, z = 0) {
       geometries.push(geo);
       const m = new THREE.Mesh(geo, mat);
@@ -130,24 +133,34 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
     }
 
     // 3D product slab: the selected detail-page image is wrapped around a real depth model.
-    const posterMat = new THREE.MeshStandardMaterial({
+    const posterMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
-      roughness: 0.72,
-      metalness: 0.05,
       side: THREE.DoubleSide,
     });
     posterMatRef.current = posterMat;
 
-    const sideMat = new THREE.MeshStandardMaterial({
-      color: 0xdbe3ea,
-      roughness: 0.62,
-      metalness: 0.08,
+    const sideMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
       side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.12,
+      depthWrite: false,
     });
     sideMatRef.current = sideMat;
+
+    const faceMats = [
+      sideMat,
+      sideMat,
+      sideMat,
+      sideMat,
+      posterMat,
+      sideMat,
+    ];
+    faceMatsRef.current = faceMats;
+
     const productModel = makePart(
       new THREE.BoxGeometry(2.24, 2.24, 0.18),
-      [sideMat, sideMat, sideMat, sideMat, posterMat, sideMat],
+      faceMats,
       0,
       1.18,
       0
@@ -184,20 +197,14 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
       window.removeEventListener('resize', handleResize);
       controls.dispose();
       geometries.forEach((geo) => geo.dispose());
-      posterTextureRef.current?.dispose();
-      [...allMaterials, pedestalMat, eyeMat, posterMat, sideMat].forEach((mat) => mat.dispose());
+      faceTexturesRef.current.forEach((texture) => texture?.dispose());
+      [...allMaterials, eyeMat, posterMat, sideMat].forEach((mat) => mat.dispose());
       renderer.dispose();
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
     };
   }, []);
-
-  // Update grid & pedestal visibility via ref
-  useEffect(() => {
-    if (gridRef.current) gridRef.current.visible = showGrid;
-    if (pedestalRef.current) pedestalRef.current.visible = showGrid;
-  }, [showGrid]);
 
   // Update wireframe mode via ref
   useEffect(() => {
@@ -217,56 +224,79 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
   }, [autoRotate]);
 
   useEffect(() => {
-    if (!posterMatRef.current) return undefined;
+    const faceMats = faceMatsRef.current;
+    if (!faceMats.length) return undefined;
 
-    if (!selectedImageUrl) {
-      if (posterTextureRef.current) {
-        posterTextureRef.current.dispose();
-        posterTextureRef.current = null;
-      }
-      posterMatRef.current.map = null;
-      posterMatRef.current.needsUpdate = true;
-      return undefined;
-    }
+    faceTexturesRef.current.forEach((texture) => texture?.dispose());
+    faceTexturesRef.current = [];
+
+    const imageUrls = JSON.parse(productImageUrlsKey || '[]');
+    const orderedUrls = [
+      toTextureUrl(selectedImageUrl),
+      ...imageUrls
+        .filter((url) => url !== selectedImageUrl)
+        .map((url) => toTextureUrl(url)),
+    ].filter(Boolean);
+    const faceIndexes = [4, 0, 1, 2, 3, 5];
+
+    faceMats.forEach((material) => {
+      material.map = null;
+      material.color.set('#ffffff');
+      material.needsUpdate = true;
+    });
 
     let cancelled = false;
     const textureLoader = new THREE.TextureLoader();
-    textureLoader.load(selectedImageUrl, (texture) => {
-      if (cancelled) {
-        texture.dispose();
-        return;
-      }
 
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = 8;
-      if (posterTextureRef.current) {
-        posterTextureRef.current.dispose();
-      }
-      posterTextureRef.current = texture;
-      if (posterMatRef.current) {
-        posterMatRef.current.map = texture;
-        posterMatRef.current.needsUpdate = true;
-      }
+    orderedUrls.slice(0, faceIndexes.length).forEach((url, orderedIndex) => {
+      textureLoader.load(url, (texture) => {
+        if (cancelled) {
+          texture.dispose();
+          return;
+        }
 
-      if (productModelRef.current && texture.image) {
-        const imageWidth = texture.image.naturalWidth || texture.image.width || 1;
-        const imageHeight = texture.image.naturalHeight || texture.image.height || 1;
-        const aspect = imageWidth / imageHeight;
-        const maxSize = 2.36;
-        const width = aspect >= 1 ? maxSize : maxSize * aspect;
-        const height = aspect >= 1 ? maxSize / aspect : maxSize;
-        const depth = Math.max(0.16, Math.min(0.32, width * 0.08));
-
-        const oldGeometry = productModelRef.current.geometry;
-        productModelRef.current.geometry = new THREE.BoxGeometry(width, height, depth);
-        oldGeometry.dispose();
-      }
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 8;
+        faceTexturesRef.current[orderedIndex] = texture;
+        const faceIndex = faceIndexes[orderedIndex];
+        const material = faceMats[faceIndex];
+        material.map = texture;
+        material.color.set('#ffffff');
+        material.needsUpdate = true;
+      }, undefined, () => {
+        console.warn(`Could not load 3D product texture: ${url}`);
+      });
     });
+
+    if (selectedImageUrl && productModelRef.current) {
+      const textureLoaderForSize = new THREE.TextureLoader();
+      textureLoaderForSize.load(toTextureUrl(selectedImageUrl), (texture) => {
+        if (cancelled) {
+          texture.dispose();
+          return;
+        }
+
+        if (texture.image) {
+          const imageWidth = texture.image.naturalWidth || texture.image.width || 1;
+          const imageHeight = texture.image.naturalHeight || texture.image.height || 1;
+          const aspect = imageWidth / imageHeight;
+          const maxSize = 2.36;
+          const width = aspect >= 1 ? maxSize : maxSize * aspect;
+          const height = aspect >= 1 ? maxSize / aspect : maxSize;
+          const depth = Math.max(0.16, Math.min(0.32, width * 0.08));
+
+          const oldGeometry = productModelRef.current.geometry;
+          productModelRef.current.geometry = new THREE.BoxGeometry(width, height, depth);
+          oldGeometry.dispose();
+        }
+        texture.dispose();
+      });
+    }
 
     return () => {
       cancelled = true;
     };
-  }, [selectedImageUrl]);
+  }, [selectedImageUrl, productImageUrlsKey]);
 
   // Reset camera position & target
   const handleResetCamera = () => {
@@ -286,7 +316,7 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
           width: ${embedded ? '100%' : '100vw'};
           height: ${embedded ? '100%' : '100vh'};
           overflow: hidden;
-          background: #1b222c;
+          background: transparent;
           color: #e2e8f0;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -294,6 +324,41 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
           width: 100%;
           height: 100%;
           cursor: grab;
+        }
+        .product-3d-thumbnails {
+          position: absolute;
+          left: 50%;
+          bottom: 12px;
+          z-index: 30;
+          display: flex;
+          max-width: calc(100% - 24px);
+          gap: 8px;
+          transform: translateX(-50%);
+          overflow-x: auto;
+          padding: 6px;
+          border-radius: 12px;
+          background: rgba(15, 23, 42, 0.72);
+          backdrop-filter: blur(8px);
+        }
+        .product-3d-thumbnail {
+          width: 52px;
+          height: 52px;
+          flex: 0 0 52px;
+          overflow: hidden;
+          border: 2px solid transparent;
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.08);
+          padding: 2px;
+          cursor: pointer;
+        }
+        .product-3d-thumbnail.active {
+          border-color: #fb923c;
+        }
+        .product-3d-thumbnail img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 5px;
         }
         .product-3d-viewer #canvas-container:active {
           cursor: grabbing;
@@ -410,12 +475,6 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
 
         <div className="btn-row">
           <button
-            className={showGrid ? 'active' : ''}
-            onClick={() => setShowGrid((prev) => !prev)}
-          >
-            Grid &amp; Floor
-          </button>
-          <button
             className={wireframe ? 'active' : ''}
             onClick={() => setWireframe((prev) => !prev)}
           >
@@ -435,6 +494,21 @@ export default function App({ embedded = false, coverImage = '', imageUrl = '' }
       </div>
 
       <div id="canvas-container" ref={containerRef} />
+      {productImageUrls.length > 0 && (
+        <div className="product-3d-thumbnails" aria-label="Product images">
+          {productImageUrls.map((url, index) => (
+            <button
+              type="button"
+              key={`${url}-${index}`}
+              className={`product-3d-thumbnail ${selectedImageUrl === url ? 'active' : ''}`}
+              onClick={() => setActiveImageUrl(url)}
+              aria-label={`View product image ${index + 1}`}
+            >
+              <img src={url} alt="" />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

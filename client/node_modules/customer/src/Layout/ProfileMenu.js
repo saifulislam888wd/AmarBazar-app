@@ -36,7 +36,7 @@ const ProfileMenu = ({ user, onNavigate, onLogout }) => {
         aria-haspopup="menu"
         className="flex items-center justify-center rounded-lg outline-none transition hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-orange-400"
       >
-        <img src={user.profilePic} alt={`${user.name}'s profile`} className="h-11 w-11 rounded-full border-2 border-orange-500 object-cover" />
+        <img src={user.profilePic} alt={`${user.name}'s profile`} className="h-9 w-9 rounded-full border-2 border-orange-500 object-cover" />
       </button>
 
       {isOpen && (

@@ -107,9 +107,9 @@ const CustomerMessageNotifications = ({ activeTab = '' }) => {
         aria-label="New support messages" 
         aria-expanded={isOpen} 
         aria-haspopup="menu" 
-        className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-300 transition hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+        className="relative rounded-full p-2 text-slate-300 transition hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
       >
-        <span className="text-xl" aria-hidden="true">💬</span>
+        <span className="text-base" aria-hidden="true">💬</span>
         <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[9px] font-bold text-white">
           {notifications.length}
         </span>

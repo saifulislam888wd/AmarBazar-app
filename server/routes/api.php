@@ -12,8 +12,25 @@ use App\Http\Controllers\GiftOfferController;
 use App\Http\Controllers\TranslationController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/health', fn () => response()->json(['status' => 'ok']));
+
+Route::get('/storage/{path}', function (string $path) {
+    $disk = Storage::disk('public');
+    if (! $disk->exists($path)) {
+        abort(404);
+    }
+
+    $absolutePath = $disk->path($path);
+    $mimeType = $disk->mimeType($path) ?: 'application/octet-stream';
+
+    return response()->file($absolutePath, [
+        'Content-Type' => $mimeType,
+        'Access-Control-Allow-Origin' => '*',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where('path', '.*');
 
 // Customer authentication
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');

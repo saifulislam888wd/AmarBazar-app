@@ -2,11 +2,7 @@
 cd client
 npm run dev
 
-cd client
-npm run dev:customer
 
-npm run dev:seller
-npm run dev:employee
 
 cd server
 php artisan migrate

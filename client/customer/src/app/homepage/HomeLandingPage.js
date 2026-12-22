@@ -4,7 +4,7 @@ import PopularProductsSection from '../../components/(storefront)/AllProductsSee
 import AllProductsSection from '../../components/(storefront)/AllProductsSee/AllProductsSection';
 import CategoryProductsSection from '../../components/(storefront)/categories/CategoryProductsSection';
 import GiftHeroSlider from '../../components/(storefront)/GiftHeroSlider/GiftHeroSlider';
-import CampaignBannerModal from '../Customer/CampaignBannerModal';
+import CampaignBannerModal from '../../components/(storefront)/CampaignBanner/CampaignBanner';
 import useHomeProducts from '../Customer/useHomeProducts';
 import HomeProductSections from './HomeProductSections';
 
