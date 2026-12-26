@@ -12,12 +12,11 @@ http://localhost:8080/phpmyadmin/index.php?route=/sql&db=amarbazar&table=brands&
 
 
 
+git add .
 
+git commit -m "your message"
 
-
-
-
-
+git push -u origin main
 
 
 

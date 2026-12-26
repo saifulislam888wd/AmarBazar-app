@@ -20,10 +20,17 @@ import {
   findCategoryRecursive,
   getCategoryIdFromTab,
   nestedCategories,
+  readCachedCategoryTree,
+  saveCachedCategoryTree,
 } from '../data/categories';
 import { getNextHistory, getPreviousHistory } from '../utils/navigationHistory';
 import useDocumentSeo from '../hooks/useDocumentSeo';
 import { isValidProductId } from '../utils/productId';
+import {
+  groupCachedProductsByCategory,
+  readCachedProductSnapshot,
+  saveCachedProductSnapshot,
+} from '../data/products';
 
 const getAllCategoryIdsRecursive = (categoryNode) => {
   if (!categoryNode) return [];
@@ -164,13 +171,18 @@ const AppContent = () => {
   const [navigationScope, setNavigationScope] = useState(() => getNavigationScope(user));
   const [navigationInitialized, setNavigationInitialized] = useState(false);
 
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState(() => readCachedProductSnapshot('home'));
+  const [productsByCategory, setProductsByCategory] = useState(() =>
+    groupCachedProductsByCategory(readCachedProductSnapshot('home')),
+  );
+  const [categories, setCategories] = useState(() => readCachedCategoryTree());
   const [availableBrands, setAvailableBrands] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [wishlistItems, setWishlistItems] = useState([]);
   const productCache = useRef(new Map());
   const bootstrapRequestRef = useRef(true);
+  const snapshotLoadedRef = useRef(false);
+  const snapshotProductsRef = useRef([]);
   const [productFilters, setProductFilters] = useState({ minPrice: '', maxPrice: '', brand: '', minRating: '', inStockOnly: false });
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authView, setAuthView] = useState('login');
@@ -198,14 +210,41 @@ const AppContent = () => {
       setProducts(productCache.current.get(categoryQuery));
       setIsLoading(false);
     } else {
-      const persistedProducts = readPersistedCatalog(categoryQuery || 'home');
+      let persistedProducts = null;
+      if (categoryQuery) {
+        const categoryIds = categoryQuery.split(',').filter(Boolean);
+        const groupedProducts = categoryIds.flatMap((categoryId) => productsByCategory[categoryId] || []);
+        const uniqueGroupedProducts = [...new Map(
+          groupedProducts.map((product) => [String(product._id || product.id), product]),
+        ).values()];
+        if (uniqueGroupedProducts.length > 0) persistedProducts = uniqueGroupedProducts;
+      }
+      persistedProducts = persistedProducts || readPersistedCatalog(categoryQuery || 'home');
       if (persistedProducts) {
         productCache.current.set(categoryQuery, persistedProducts);
         setProducts(persistedProducts);
         setIsLoading(false);
       } else {
-        setIsLoading(true);
+        setIsLoading(false);
       }
+    }
+
+    if (snapshotLoadedRef.current) {
+      let snapshotProducts;
+      if (!categoryQuery) {
+        snapshotProducts = snapshotProductsRef.current;
+      } else {
+        const categoryIds = categoryQuery.split(',').filter(Boolean);
+        snapshotProducts = [...new Map(
+          categoryIds
+            .flatMap((categoryId) => productsByCategory[categoryId] || [])
+            .map((product) => [String(product._id || product.id), product]),
+        ).values()];
+      }
+      productCache.current.set(categoryQuery, snapshotProducts);
+      setProducts(snapshotProducts);
+      setIsLoading(false);
+      return;
     }
 
     try {
@@ -213,6 +252,7 @@ const AppContent = () => {
       const loadedProducts = data.products || data || [];
       productCache.current.set(categoryQuery, loadedProducts);
       savePersistedCatalog(categoryQuery || 'home', loadedProducts);
+      saveCachedProductSnapshot(categoryQuery || 'home', loadedProducts);
       setProducts(loadedProducts);
     } catch (error) {
       if (error.name !== 'CanceledError') {
@@ -226,6 +266,9 @@ const AppContent = () => {
   useEffect(() => {
     const controller = new AbortController();
     if (!user || user.role === 'customer') {
+      if (bootstrapRequestRef.current && !snapshotLoadedRef.current) {
+        return () => controller.abort();
+      }
       if (activeTab === 'home' || activeTab === 'popular-products' || activeTab === 'all-products') {
         if (bootstrapRequestRef.current) return () => controller.abort();
         fetchProducts('', controller.signal);
@@ -265,9 +308,35 @@ const AppContent = () => {
     const controller = new AbortController();
     let isCurrent = true;
     bootstrapRequestRef.current = true;
-    setIsLoading(true);
+    setIsLoading(false);
 
     const loadBootstrap = async () => {
+        try {
+          const snapshotResponse = await productAPI.getSnapshot({ signal: controller.signal });
+          if (!isCurrent) return;
+
+          const snapshotCategories = snapshotResponse.data.categories || [];
+          const snapshotProducts = snapshotResponse.data.products || [];
+          const snapshotGroups = snapshotResponse.data.productsByCategory || {};
+
+          snapshotProductsRef.current = snapshotProducts;
+          snapshotLoadedRef.current = true;
+          setProductsByCategory(snapshotGroups);
+          setCategories(buildCategoryTree(snapshotCategories));
+          saveCachedCategoryTree(buildCategoryTree(snapshotCategories));
+          setProducts(snapshotProducts);
+          productCache.current.set('', snapshotProducts);
+          savePersistedCatalog('home', snapshotProducts);
+          saveCachedProductSnapshot('home', snapshotProducts);
+          bootstrapRequestRef.current = false;
+          setIsLoading(false);
+          return;
+        } catch (snapshotError) {
+          if (snapshotError.name !== 'CanceledError') {
+            console.warn('Static catalog snapshot unavailable; falling back to database API:', snapshotError);
+          }
+        }
+
       try {
         const response = await productAPI.getBootstrap({ signal: controller.signal });
         if (!isCurrent) return;
@@ -277,12 +346,30 @@ const AppContent = () => {
         const loadedCategories = bootstrap.categories || [];
         const loadedProducts = bootstrap.products?.data || [];
 
-        setCategories(buildCategoryTree(loadedCategories));
+        const categoryTree = buildCategoryTree(loadedCategories);
+        setCategories(categoryTree);
+        saveCachedCategoryTree(categoryTree);
         setAvailableBrands(bootstrap.brands || []);
         setProducts(loadedProducts);
         productCache.current.set('', loadedProducts);
         savePersistedCatalog('home', loadedProducts);
+        saveCachedProductSnapshot('home', loadedProducts);
         setIsLoading(false);
+        try {
+          const snapshotResponse = await productAPI.getSnapshot({ signal: controller.signal });
+          const snapshotProducts = snapshotResponse.data.products || [];
+          setProductsByCategory(snapshotResponse.data.productsByCategory || {});
+          if (snapshotProducts.length > 0) {
+            setProducts(snapshotProducts);
+            productCache.current.set('', snapshotProducts);
+            savePersistedCatalog('home', snapshotProducts);
+            saveCachedProductSnapshot('home', snapshotProducts);
+          }
+        } catch (snapshotError) {
+          if (snapshotError.name !== 'CanceledError') {
+            console.warn('একক প্রোডাক্ট snapshot লোড করা যায়নি:', snapshotError);
+          }
+        }
       } catch (error) {
         if (error.name !== 'CanceledError' && isCurrent) {
           bootstrapRequestRef.current = false;
@@ -290,7 +377,11 @@ const AppContent = () => {
           await fetchProducts('', controller.signal);
           try {
             const { data } = await categoryAPI.getAll();
-            if (isCurrent) setCategories(buildCategoryTree(data || []));
+            if (isCurrent) {
+              const categoryTree = buildCategoryTree(data || []);
+              setCategories(categoryTree);
+              saveCachedCategoryTree(categoryTree);
+            }
           } catch (categoryError) {
             console.error('ক্যাটাগরি লোড করতে সমস্যা হয়েছে:', categoryError);
           }

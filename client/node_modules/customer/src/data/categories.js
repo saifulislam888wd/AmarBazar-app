@@ -1,33 +1,4 @@
-export const nestedCategories = [
-  {
-    id: 'fashion', name: 'fashion',
-    children: [
-      {
-        id: 'male', name: 'male',
-        children: [
-          { id: 'shirt', name: 'shirt', children: [{ id: 'formal-shirt', name: 'formal shirt' }, { id: 'casual-shirt', name: 'casual shirt' }] },
-          { id: 'pant', name: 'pant', children: [{ id: 'denim-pant', name: 'denim pant' }] }
-        ]
-      },
-      {
-        id: 'female', name: 'female',
-        children: [
-          { id: 'hijab', name: 'hijab', children: [{ id: 'silk-hijab', name: 'silk hijab' }] },
-          { id: 'skirt', name: 'skirt', children: [] },
-          { id: 'borka', name: 'borka', children: [] }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'electronics', name: 'electronics',
-    children: [{ id: 'mobile', name: 'mobile', children: [{ id: 'smartphone', name: 'smartphone', children: [{ id: '5g-phone', name: '5G phone' }] }, { id: 'featurephone', name: 'feature phone', children: [] }] }]
-  },
-  {
-    id: 'foods', name: 'foods',
-    children: [{ id: 'cooking', name: 'cooking', children: [{ id: 'oil', name: 'oil', children: [{ id: 'mustard-oil', name: 'mustard oil' }] }, { id: 'spice', name: 'spice', children: [] }] }]
-  }
-];
+export const nestedCategories = [];
 
 export const findCategoryRecursive = (nodes, id) => {
   for (const node of nodes) {
@@ -97,4 +68,31 @@ export const getCategoryIdFromTab = (tab, categories) => {
   return categoryIds
     .filter((id) => tab === id || tab.endsWith(`-${id}`))
     .sort((left, right) => right.length - left.length)[0] || '';
+};
+
+export const CATEGORY_CACHE_STORAGE_KEY = 'amarBazarCategorySnapshot';
+
+export const readCachedCategoryTree = () => {
+  if (typeof window === 'undefined') return [];
+  try {
+    const cached = JSON.parse(localStorage.getItem(CATEGORY_CACHE_STORAGE_KEY));
+    if (Array.isArray(cached?.categories) && cached.categories.length > 0) {
+      return cached.categories;
+    }
+  } catch {
+    // Fall through to bundled snapshot.
+  }
+  return [];
+};
+
+export const saveCachedCategoryTree = (categories) => {
+  if (typeof window === 'undefined' || !Array.isArray(categories)) return;
+  try {
+    localStorage.setItem(CATEGORY_CACHE_STORAGE_KEY, JSON.stringify({
+      savedAt: Date.now(),
+      categories,
+    }));
+  } catch (error) {
+    console.warn('Category snapshot could not be saved:', error);
+  }
 };

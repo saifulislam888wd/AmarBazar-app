@@ -46,6 +46,7 @@ Route::middleware('auth:sanctum')->prefix('customer/orders')->group(function () 
 
 Route::get('/catalog/brands', [CatalogController::class, 'brands']);
 Route::get('/catalog/categories', [CatalogController::class, 'categories']);
+Route::get('/catalog/products-snapshot.json', [CatalogController::class, 'productSnapshot']);
 Route::get('/catalog/bootstrap', [CatalogController::class, 'bootstrap']);
 Route::get('/catalog/products', [CatalogController::class, 'products']);
 Route::get('/catalog/products/{product}', [CatalogController::class, 'showProduct']);

@@ -7,8 +7,10 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Brand;
 use App\Models\CampaignBanner;
+use App\Models\GiftOffer;
 use App\Observers\ProductInventoryObserver;
 use App\Services\CatalogCacheService;
+use App\Services\StaticCatalogSnapshotService;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use SocialiteProviders\Manager\SocialiteWasCalled;
@@ -33,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
 
         $invalidateCatalog = function (): void {
             app(CatalogCacheService::class)->invalidate();
+            app(StaticCatalogSnapshotService::class)->export();
         };
 
         Product::created($invalidateCatalog);
@@ -47,6 +50,9 @@ class AppServiceProvider extends ServiceProvider
         CampaignBanner::created($invalidateCatalog);
         CampaignBanner::updated($invalidateCatalog);
         CampaignBanner::deleted($invalidateCatalog);
+        GiftOffer::created($invalidateCatalog);
+        GiftOffer::updated($invalidateCatalog);
+        GiftOffer::deleted($invalidateCatalog);
         ProductInventory::created($invalidateCatalog);
         ProductInventory::updated($invalidateCatalog);
         ProductInventory::deleted($invalidateCatalog);

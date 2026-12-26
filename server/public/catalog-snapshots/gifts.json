@@ -1,0 +1,101 @@
+{
+    "exportedAt": "2026-12-26T19:57:38+00:00",
+    "gifts": [
+        {
+            "_id": "436343a2-eac5-4c5b-950f-b4f9435224cb",
+            "title": "65",
+            "description": "++6",
+            "specifications": [],
+            "price": "5555.00",
+            "stock": 55,
+            "image": "http://localhost:8000/storage/catalog/Z0E18aquLLKKhijANzxxEh5QPp14I9k8hOjfnS0v.mp4",
+            "gallery": [
+                {
+                    "url": "http://localhost:8000/storage/catalog/Z0E18aquLLKKhijANzxxEh5QPp14I9k8hOjfnS0v.mp4",
+                    "type": "video"
+                }
+            ],
+            "isActive": true,
+            "rating": 0,
+            "reviewsCount": 0,
+            "reviews": [],
+            "sortOrder": 0,
+            "createdAt": "2026-12-08T01:54:32+00:00",
+            "updatedAt": "2026-12-08T01:54:32+00:00"
+        },
+        {
+            "_id": "46b520d6-0d20-445e-850f-0542fa95b21c",
+            "title": "656",
+            "description": "655",
+            "specifications": [],
+            "price": "56.00",
+            "stock": 6,
+            "image": "http://localhost:8000/storage/catalog/IhweZDK74nwT1MaUgdoAfyP4weKpl6tN6Nd8GPIj.jpg",
+            "gallery": [
+                {
+                    "url": "http://localhost:8000/storage/catalog/IhweZDK74nwT1MaUgdoAfyP4weKpl6tN6Nd8GPIj.jpg",
+                    "type": "image"
+                }
+            ],
+            "isActive": true,
+            "rating": 0,
+            "reviewsCount": 0,
+            "reviews": [],
+            "sortOrder": 0,
+            "createdAt": "2026-12-08T01:53:57+00:00",
+            "updatedAt": "2026-12-08T01:53:57+00:00"
+        },
+        {
+            "_id": "fbb35cc7-1dbd-4b2a-ba37-4e87acce6512",
+            "title": ",ক..",
+            "description": "8",
+            "specifications": [],
+            "price": "6836535.00",
+            "stock": 66,
+            "image": "http://localhost:8000/storage/catalog/E3ENmnEbeDFsT95zOxuvOYr3giWuK1TVziFVRPq3.webp",
+            "gallery": [
+                {
+                    "url": "http://localhost:8000/storage/catalog/E3ENmnEbeDFsT95zOxuvOYr3giWuK1TVziFVRPq3.webp",
+                    "type": "image"
+                }
+            ],
+            "isActive": true,
+            "rating": 0,
+            "reviewsCount": 0,
+            "reviews": [],
+            "sortOrder": 0,
+            "createdAt": "2026-12-08T01:53:42+00:00",
+            "updatedAt": "2026-12-08T01:53:42+00:00"
+        },
+        {
+            "_id": "afe07ad5-bb37-47b8-a6d7-8aa61c41834f",
+            "title": "/;;দ",
+            "description": ";",
+            "specifications": [],
+            "price": "67.00",
+            "stock": 87,
+            "image": "5",
+            "gallery": [
+                {
+                    "url": "http://localhost:8000/storage/catalog/QnCzIyvfCoOzoBfVTFbmNKk3mpAhX9r2uVlwdgRt.jpg",
+                    "type": "image"
+                },
+                {
+                    "url": "http://localhost:8000/storage/catalog/glumA79MQpLGPgJWwS5a1em19z8t1KYrxQBJvbv9.jpg",
+                    "type": "image"
+                },
+                {
+                    "url": "http://localhost:8000/storage/catalog/z2iBtk1AeVUoaB980xGqMhxpexCRbhKrXivXK84D.jpg",
+                    "type": "image"
+                }
+            ],
+            "isActive": true,
+            "rating": 0,
+            "reviewsCount": 0,
+            "reviews": [],
+            "sortOrder": 0,
+            "createdAt": "2026-12-07T16:54:32+00:00",
+            "updatedAt": "2026-12-08T01:49:46+00:00"
+        }
+    ]
+}

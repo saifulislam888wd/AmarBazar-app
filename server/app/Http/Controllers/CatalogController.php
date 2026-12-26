@@ -75,6 +75,42 @@ class CatalogController extends Controller
             ->header('Cache-Control', 'public, max-age=30, stale-while-revalidate=300');
     }
 
+    public function productSnapshot(CatalogCacheService $cache, ProductCatalogService $catalog): JsonResponse
+    {
+        $payload = $cache->remember('products:snapshot:v1', 300, function () use ($catalog) {
+            $products = Product::query()
+                ->where('is_active', true)
+                ->with(['category:_id,name,parent_id', 'brand:_id,name'])
+                ->orderByDesc('updated_at')
+                ->get();
+
+            $catalog->attachInventory($products)
+                ->each(fn (Product $product) => $product->hidePrivatePricing());
+
+            $categoryGroups = [];
+            foreach ($products as $product) {
+                $categoryId = (string) ($product->category_id ?: 'uncategorized');
+                $categoryGroups[$categoryId][] = $product;
+            }
+
+            return [
+                'categories' => Category::query()
+                    ->where('is_active', true)
+                    ->orderBy('sort_order')
+                    ->orderBy('name')
+                    ->get(['_id', 'name', 'icon', 'background_image', 'parent_id', 'sort_order'])
+                    ->toArray(),
+                'products' => $products->toArray(),
+                'productsByCategory' => collect($categoryGroups)
+                    ->map(fn ($group) => collect($group)->map(fn (Product $product) => $product->toArray())->values())
+                    ->toArray(),
+            ];
+        });
+
+        return response()->json(['data' => $payload])
+            ->header('Cache-Control', 'public, max-age=30, stale-while-revalidate=300');
+    }
+
     public function brands(Request $request, CatalogCacheService $cache): JsonResponse
     {
         $categoryIds = collect(explode(',', (string) $request->query('category')))

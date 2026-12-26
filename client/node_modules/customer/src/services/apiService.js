@@ -434,6 +434,8 @@ export const customerAnnouncementAPI = {
 };
 
 export const productAPI = {
+  _staticSnapshotRequest: null,
+  _staticSnapshotCache: null,
   getBootstrap: async ({ signal } = {}) => {
     const response = await catalogApi.get('/catalog/bootstrap', { signal });
     return {
@@ -452,6 +454,40 @@ export const productAPI = {
       },
     };
   },
+  getSnapshot: async ({ signal } = {}) => {
+    if (productAPI._staticSnapshotCache) return productAPI._staticSnapshotCache;
+    if (productAPI._staticSnapshotRequest) {
+      return productAPI._staticSnapshotRequest;
+    }
+
+    productAPI._staticSnapshotRequest = (async () => {
+    const staticBaseUrl = API_BASE_URL.replace(/\/api\/?$/, '');
+    const response = await fetch(`${staticBaseUrl}/catalog-snapshots/products.json`, { headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error(`Static product snapshot returned ${response.status}`);
+    const payload = await response.json();
+      const result = {
+      ...response,
+      data: {
+        ...response.data,
+        products: (payload.products || []).map(normalizeProduct),
+        categories: (payload.categories || []).map(normalizeCategory),
+        productsByCategory: Object.fromEntries(
+          Object.entries(payload.productsByCategory || {}).map(([categoryId, products]) => [
+            categoryId,
+            (products || []).map(normalizeProduct),
+          ]),
+        ),
+      },
+      };
+      productAPI._staticSnapshotCache = result;
+      return result;
+    })();
+    try {
+      return await productAPI._staticSnapshotRequest;
+    } finally {
+      productAPI._staticSnapshotRequest = null;
+    }
+  },
   getAll: async (keyword = '', category = '', page = 1, { signal } = {}) => {
     const response = await catalogApi.get('/catalog/products', {
       params: { keyword, category_id: category, page },
@@ -466,6 +502,23 @@ export const productAPI = {
     };
   },
   getById: async (id) => {
+    try {
+      const staticBaseUrl = API_BASE_URL.replace(/\/api\/?$/, '');
+      const staticResponse = await fetch(`${staticBaseUrl}/catalog-snapshots/products.json`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (staticResponse.ok) {
+        const snapshot = await staticResponse.json();
+        const snapshotProduct = (snapshot.products || []).find(
+          (product) => String(product._id || product.id) === String(id),
+        );
+        if (snapshotProduct) {
+          return { data: normalizeProduct(snapshotProduct) };
+        }
+      }
+    } catch (snapshotError) {
+      // Database API remains the fallback.
+    }
     const response = await catalogApi.get(`/catalog/products/${id}`);
     return { ...response, data: normalizeProduct(response.data.data) };
   },
@@ -619,6 +672,17 @@ export const inventoryAPI = {
 
 export const giftAPI = {
   getAll: () => api.get('/gifts'),
+  getStaticSnapshot: async ({ signal } = {}) => {
+    const staticBaseUrl = API_BASE_URL.replace(/\/api\/?$/, '');
+    const response = await fetch(`${staticBaseUrl}/catalog-snapshots/gifts.json`, {
+      signal,
+      headers: { Accept: 'application/json' },
+      cache: 'no-cache',
+    });
+    if (!response.ok) throw new Error(`Static gift snapshot returned ${response.status}`);
+    const payload = await response.json();
+    return { data: payload.gifts || [] };
+  },
   getAllForAdmin: () => api.get('/gifts/admin/all'),
   create: (giftData) => api.post('/gifts', giftData),
   update: (id, giftData) => api.put(`/gifts/${id}`, giftData),
