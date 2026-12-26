@@ -96,3 +96,7 @@ export const saveCachedCategoryTree = (categories) => {
     console.warn('Category snapshot could not be saved:', error);
   }
 };
+
+
+
+
