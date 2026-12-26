@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useAuth } from "../hooks/useAuth";
 import { ArrowUpToLine } from 'lucide-react';
 import { productAPI } from '../services/apiService';

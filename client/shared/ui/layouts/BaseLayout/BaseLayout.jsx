@@ -14,8 +14,9 @@ export default function BaseLayout({
   floatingAction,
   asideContent,
   headerActions,
+  defaultSidebarPinned = false,
 }) {
-  const [isSidebarPinned, setIsSidebarPinned] = useState(false);
+  const [isSidebarPinned, setIsSidebarPinned] = useState(defaultSidebarPinned);
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [isSidebarHovered, setIsSidebarHovered] = useState(false);
   const [sidebarHeaderAction, setSidebarHeaderAction] = useState(null);

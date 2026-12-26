@@ -581,7 +581,7 @@ const AppContent = () => {
             gift={selectedGift && String(selectedGift._id || selectedGift.id) === String(giftId) ? selectedGift : undefined}
             giftId={giftId}
             addToCart={addToCart}
-            onBack={handleBack}
+            onBack={() => navigateTo('offers')}
             onGiftUpdated={setSelectedGift}
           />
         ) : (

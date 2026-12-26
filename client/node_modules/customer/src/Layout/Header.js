@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
 import { useAuth } from "../hooks/useAuth";
-import { ArrowUpToLine } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { orderAPI, productAPI } from '../services/apiService';
 import { getSocket } from '../services/socket';
@@ -27,7 +26,6 @@ const useClickOutside = (ref, handler) => {
 const Header = ({ 
   setActiveTab, 
   activeTab, 
-  hasGift = true, 
   toggleCart, 
   wishlistCount = 0,
   onOpenAuth, 
@@ -41,13 +39,9 @@ const Header = ({
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1);
   const [showNoResults, setShowNoResults] = useState(false);
   const [isSuggestionsLoading, setIsSuggestionsLoading] = useState(false);
-  const [homeScrollProgress, setHomeScrollProgress] = useState(0);
-  const [isHomeScrollingUp, setIsHomeScrollingUp] = useState(false);
-
   const searchWrapperRef = useRef(null);
   const mobileSearchWrapperRef = useRef(null);
   const suggestionListRef = useRef(null);
-  const lastHomeScrollTopRef = useRef(0);
 
   useClickOutside(searchWrapperRef, () => {
     setSuggestions([]);
@@ -90,33 +84,6 @@ const Header = ({
   }, [user?._id, user?.id, user?.role]);
 
   useEffect(() => {
-    const updateHomeScrollProgress = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollableHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollableHeight) * 100)) : 0;
-      setHomeScrollProgress(progress);
-
-      const lastScrollTop = lastHomeScrollTopRef.current;
-      const isScrollingUp = scrollTop < lastScrollTop;
-      if (scrollTop <= 20 || !isScrollingUp) {
-        setIsHomeScrollingUp(false);
-      } else if (scrollTop > 50) {
-        setIsHomeScrollingUp(true);
-      }
-      lastHomeScrollTopRef.current = scrollTop;
-
-    };
-
-    updateHomeScrollProgress();
-    window.addEventListener('scroll', updateHomeScrollProgress, { passive: true });
-    window.addEventListener('resize', updateHomeScrollProgress);
-    return () => {
-      window.removeEventListener('scroll', updateHomeScrollProgress);
-      window.removeEventListener('resize', updateHomeScrollProgress);
-    };
-  }, []);
-
-  useEffect(() => {
     if (searchQuery.trim().length < 2) {
       setSuggestions([]);
       setActiveSuggestionIndex(-1);
@@ -153,12 +120,6 @@ const Header = ({
       activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }, [activeSuggestionIndex]);
-
-  const showHomeScrollControl = isHomeScrollingUp && homeScrollProgress > 0;
-
-  const handleHomeButtonClick = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const handleSuggestionClick = (suggestionName) => {
     setSearchQuery(suggestionName);
@@ -277,11 +238,11 @@ const Header = ({
       </div>
 
       {/* Right side: Icons and controls */}
-      <div className="flex items-center gap-0">
+      <div className="ml-auto flex shrink-0 items-center gap-0">
         <button
           type="button"
           onClick={() => setIsMobileSearchOpen(true)}
-          className="md:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base text-slate-200 transition hover:bg-slate-700 hover:text-orange-400"
+          className="md:hidden flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl text-slate-200 transition hover:bg-slate-700 hover:text-orange-400"
           title="Search"
           aria-label="Open mobile search"
         >
@@ -291,41 +252,25 @@ const Header = ({
         <div className="flex items-center gap-1">
           {user?.role === 'customer' && <CustomerMessageNotifications activeTab={activeTab} />}
 
-          {hasGift && user?.role === 'customer' && (
-            <button onClick={() => setActiveTab('offers')} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm transition hover:bg-slate-800" title="Gift Offers" aria-label="Gift Offers">
-              🎁<span className="absolute -top-1 -right-1 bg-orange-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">3</span>
-            </button>
-          )}
-
           {hasWishlistItems && (
-            <button onClick={() => setActiveTab('wishlist')} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm transition hover:bg-slate-800" title="Wishlist" aria-label="Wishlist">
+            <button onClick={() => setActiveTab('wishlist')} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl transition hover:bg-slate-800" title="Wishlist" aria-label="Wishlist">
               ❤️<span className="absolute -top-1 -right-1 bg-orange-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">{wishlistCount}</span>
             </button>
           )}
 
-          <button onClick={toggleCart} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm transition hover:bg-slate-800" title="Cart" aria-label={`Cart${cartCount ? `, ${cartCount} items` : ', empty'}`}>
+          <button onClick={toggleCart} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl transition hover:bg-slate-800" title="Cart" aria-label={`Cart${cartCount ? `, ${cartCount} items` : ', empty'}`}>
             🛍️{cartCount > 0 && <span className="absolute -top-1 -right-1 bg-orange-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">{cartCount}</span>}
           </button>
 
           {hasCustomerOrders && (
-            <button onClick={() => setActiveTab('track-order')} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm text-slate-200" title="Order Tracking" aria-label="Order Tracking">
+            <button onClick={() => setActiveTab('track-order')} className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xl text-slate-200" title="Order Tracking" aria-label="Order Tracking">
               📦<span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white">{orderCount}</span>
             </button>
           )}
         </div>
 
-        <div className="relative flex h-10 items-center justify-start">
-          {showHomeScrollControl ? (
-            <button
-              type="button"
-              onClick={handleHomeButtonClick}
-              className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-orange-300 transition hover:bg-slate-700 hover:text-orange-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-              title="Scroll to top"
-              aria-label="Scroll to top"
-            >
-              <ArrowUpToLine size={20} />
-            </button>
-          ) : user ? (
+        <div className="relative flex h-10 items-center ml-3 justify-start">
+          {user ? (
             <div className="relative z-10">
               <ProfileMenu user={user} onNavigate={setActiveTab} onLogout={logout} />
             </div>
@@ -339,10 +284,6 @@ const Header = ({
               <span className="text-lg">👤</span>
             </button>
           )}
-          <svg className="pointer-events-none absolute left-0 top-1/2 z-20 h-9 w-9 -translate-y-1/2 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-            <circle cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" strokeWidth="2" className="text-slate-600" />
-            <circle cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - homeScrollProgress} className="text-orange-400 transition-[stroke-dashoffset] duration-100" />
-          </svg>
         </div>
       </div>
 

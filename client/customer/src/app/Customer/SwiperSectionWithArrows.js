@@ -7,7 +7,7 @@ import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 
 // Reusable Swiper Section with Dynamic Conditional Navigation Arrows
-const SwiperSectionWithArrows = ({ title, icon, action, children, className = "" }) => {
+const SwiperSectionWithArrows = ({ title, icon, action, children, className = "", onTitleClick }) => {
   const [swiperInstance, setSwiperInstance] = useState(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
@@ -21,7 +21,10 @@ const SwiperSectionWithArrows = ({ title, icon, action, children, className = ""
     <div className={`relative ${className}`}>
       {title && (
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <h3
+            onClick={onTitleClick}
+            className={`text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2 ${onTitleClick ? 'cursor-pointer transition hover:text-orange-600' : ''}`}
+          >
             {icon && <span className="text-orange-500">{icon}</span>} {title}
           </h3>
           {action}

@@ -1,6 +1,17 @@
-﻿// path: src/components/CategoryItem.jsx
+// path: src/components/CategoryItem.jsx
 
 import React, { useCallback, useMemo } from 'react';
+
+const getCategoryImage = (item) => {
+  const candidates = [
+    item.backgroundImage,
+    item.background_image,
+    item.image,
+    item.imageUrl,
+    item.image_url,
+  ];
+  return candidates.find((value) => typeof value === 'string' && /^https?:\/\/|^\/|^data:image\//i.test(value.trim())) || '';
+};
 
 const CategoryItem = React.memo(({ 
   item, 
@@ -30,6 +41,7 @@ const CategoryItem = React.memo(({
   const shouldShowDot = (level === 2 || level === 3) && (isDirectActive || hasActiveChild);
   const isVisualActive = isDirectActive || isOpen;
   const hasChildren = item.children && item.children.length > 0;
+  const categoryImage = getCategoryImage(item);
 
   const handleClick = useCallback((e) => {
     e.stopPropagation();
@@ -39,10 +51,8 @@ const CategoryItem = React.memo(({
       return;
     }
 
-    if (level === 1 && !isExpanded && setIsPinned) {
+    if (level === 1 && setIsPinned) {
       setIsPinned(true);
-      toggleState(1, itemId, true);
-      return;
     }
 
     if (level === 1) {
@@ -66,7 +76,7 @@ const CategoryItem = React.memo(({
   }, [handleClick]);
 
   const levelClasses = useMemo(() => ({
-    1: `flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 text-sm mb-1 relative ${isVisualActive ? 'bg-slate-800/60 border-l-2 border-r-2 border-orange-500 text-white font-semibold' : 'hover:bg-slate-800/50 hover:text-white'} ${activeTab === itemId || isDirectActive ? 'text-orange-400 font-bold' : ''}`,
+    1: `flex items-center justify-between px-1 py-1 rounded-lg cursor-pointer transition-all duration-200 text-sm mb-1 relative ${isVisualActive ? 'bg-slate-800/60 text-white font-semibold' : 'hover:bg-slate-800/50 hover:text-white'} ${activeTab === itemId || isDirectActive ? 'text-orange-400 font-bold' : ''}`,
     2: `flex items-center justify-between p-1.5 pl-2 rounded-md hover:bg-slate-800/30 cursor-pointer text-[13px] transition-all duration-150 pr-2 relative group ${shouldShowDot ? 'text-orange-400 font-bold' : isVisualActive ? 'text-orange-400/80 font-semibold' : 'text-slate-400 hover:text-slate-200'}`,
     3: `flex items-center justify-between p-1.5 pl-2 rounded text-[12px] cursor-pointer transition-all duration-150 pr-2 relative ${activeTab === itemId || isDirectActive || isTabActive('prod', itemId) ? 'text-amber-400 font-bold bg-slate-800/30' : isVisualActive ? 'text-amber-400/80 font-semibold bg-slate-800/10' : 'text-slate-400 hover:text-slate-200'}`
   }), [isVisualActive, isDirectActive, shouldShowDot, isTabActive, itemId, activeTab]);
@@ -83,9 +93,20 @@ const CategoryItem = React.memo(({
         onKeyDown={handleKeyDown}
         className={levelClasses[level] || ''}
       >
-        <div className="flex items-center gap-3 truncate pl-1">
-          {item.icon && <span className="text-lg filter drop-shadow-sm shrink-0">{item.icon}</span>}
-          {(level === 1 ? isExpanded : true) && <span className="tracking-wide truncate">{item.name}</span>}
+        <div className="flex min-w-0 items-center gap-1 truncate pl-1">
+          {level === 1 && (
+            categoryImage ? (
+              <img
+                src={categoryImage}
+                alt=""
+                aria-hidden="true"
+                className="h-8 w-8 shrink-0 self-center rounded-md border-2 border-slate-600/80 object-cover object-center shadow-sm"
+              />
+            ) : (
+              <span className="h-8 w-8 shrink-0 self-center rounded-md border-2 border-slate-600/80 bg-slate-800/70" aria-hidden="true" />
+            )
+          )}
+          <span className={`tracking-wide truncate ${level === 1 ? 'block w-full' : ''}`}>{item.name}</span>
         </div>
         {(level === 1 ? isExpanded : true) && hasChildren && (
           <span className={`text-[9px] text-slate-500 transition-transform duration-200 ml-auto shrink-0 ${isOpen ? 'rotate-180 text-orange-400' : ''}`}>â–¼</span>

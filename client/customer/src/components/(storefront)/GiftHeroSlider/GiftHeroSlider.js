@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation, Pagination, EffectCoverflow, EffectFade } from 'swiper/modules';
+import { Gift } from 'lucide-react';
 import { CategoryImageCard } from '../categories/CategoryProductsSection';
 import SwiperSectionWithArrows from '../../../app/Customer/SwiperSectionWithArrows';
 import { loadGiftOffers } from './giftOffersCache';
@@ -54,7 +55,7 @@ const GiftMedia = ({ gift }) => {
   );
 };
 
-export default function GiftHeroSlider({ categories = [], navigateTo, addToCart }) {
+export default function GiftHeroSlider({ categories = [], navigateTo, addToCart, onOpenGift }) {
   const progressCircle = useRef(null);
   const progressContent = useRef(null);
   const containerRef = useRef(null);
@@ -174,10 +175,25 @@ export default function GiftHeroSlider({ categories = [], navigateTo, addToCart 
               key={gift._sliderKey || `${gift._id}-${index}`}
               className="gift-coverflow-slide bg-white !h-[580px] !w-[460px] rounded-3xl p-0"
             >
-              <article className="relative isolate h-full w-full max-h-full max-w-full overflow-hidden rounded-3xl bg-slate-950">
+              <article
+                className="relative isolate h-full w-full max-h-full max-w-full cursor-pointer overflow-hidden rounded-3xl bg-slate-950"
+                onClick={() => onOpenGift?.(gift)}
+              >
                 <div className="absolute inset-0 h-full w-full overflow-hidden rounded-3xl">
                   <GiftMedia gift={gift} />
                 </div>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onOpenGift?.(gift);
+                  }}
+                  className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-slate-950/70 text-orange-300 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-slate-950 hover:text-orange-200"
+                  title="সকল গিফট অফার দেখুন"
+                  aria-label="সকল গিফট অফার দেখুন"
+                >
+                  <Gift size={21} />
+                </button>
                 <button
                   type="button"
                   disabled={gift.stock < 1}
@@ -230,12 +246,21 @@ export default function GiftHeroSlider({ categories = [], navigateTo, addToCart 
           <p className="relative z-10 text-xs font-bold uppercase tracking-[0.2em] text-orange-100">Featured offer</p>
           <h2 className="relative z-10 mt-4 text-3xl font-black leading-tight">Special deals<br />for you</h2>
           <p className="relative z-10 mt-3 max-w-[190px] text-sm leading-6 text-orange-50">Find selected products at great prices today.</p>
-          <button type="button" className="relative z-10 mt-6 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-slate-900 transition hover:bg-orange-50">View offer</button>
+          <button
+            type="button"
+            onClick={() => onOpenGift?.(gifts[0])}
+            className="relative z-10 mt-6 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-slate-900 transition hover:bg-orange-50"
+          >
+            View offer
+          </button>
         </aside>
       </div>
 
       <div className="mt-10">
-        <SwiperSectionWithArrows title="Popular Categories">
+        <SwiperSectionWithArrows
+          title="Popular Categories"
+          onTitleClick={() => navigateTo?.('all-products')}
+        >
           {categories.map((category) => {
             const categoryId = category.id || category._id;
             return (

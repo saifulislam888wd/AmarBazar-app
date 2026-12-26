@@ -1,6 +1,6 @@
 export const nestedCategories = [
   {
-    id: 'fashion', name: 'fashion', icon: '👕',
+    id: 'fashion', name: 'fashion',
     children: [
       {
         id: 'male', name: 'male',
@@ -20,11 +20,11 @@ export const nestedCategories = [
     ]
   },
   {
-    id: 'electronics', name: 'electronics', icon: '💻',
+    id: 'electronics', name: 'electronics',
     children: [{ id: 'mobile', name: 'mobile', children: [{ id: 'smartphone', name: 'smartphone', children: [{ id: '5g-phone', name: '5G phone' }] }, { id: 'featurephone', name: 'feature phone', children: [] }] }]
   },
   {
-    id: 'foods', name: 'foods', icon: '🍏',
+    id: 'foods', name: 'foods',
     children: [{ id: 'cooking', name: 'cooking', children: [{ id: 'oil', name: 'oil', children: [{ id: 'mustard-oil', name: 'mustard oil' }] }, { id: 'spice', name: 'spice', children: [] }] }]
   }
 ];

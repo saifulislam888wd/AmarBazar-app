@@ -1,4 +1,5 @@
 // shared/ui/layouts/Sidebar
+import { Menu, Pin } from 'lucide-react';
 
 export default function SidebarLayout({
   children,
@@ -30,7 +31,7 @@ export default function SidebarLayout({
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg p-1 text-lg text-slate-200 transition hover:bg-slate-700 hover:text-orange-400"
             aria-label="Toggle sidebar visibility"
           >
-            ☰
+            <Menu size={18} aria-hidden="true" />
           </button>
           {isExpanded && (
             <>
@@ -44,7 +45,12 @@ export default function SidebarLayout({
                 title={isPinned ? 'Unpin sidebar' : 'Pin sidebar'}
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${isPinned ? 'translate-y-0.5 scale-90 bg-slate-800 text-orange-500 shadow-[inset_0_2px_5px_rgba(0,0,0,0.55)]' : 'text-gray-400 hover:bg-slate-700 hover:text-white active:translate-y-0.5 active:scale-90 active:shadow-inner'}`}
               >
-                <span className={`inline-block transition-transform duration-200 ease-out ${isPinned ? 'rotate-45 translate-y-0.5' : ''}`}>&#x1F4CC;</span>
+                <Pin
+                  size={16}
+                  aria-hidden="true"
+                  className={`transition-transform duration-200 ease-out ${isPinned ? 'rotate-45 translate-y-0.5' : ''}`}
+                  fill={isPinned ? 'currentColor' : 'none'}
+                />
               </button>
             </>
           )}

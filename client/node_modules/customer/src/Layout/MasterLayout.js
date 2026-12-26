@@ -62,6 +62,7 @@ const MasterLayout = ({
 
   return (
     <BaseLayout 
+      defaultSidebarPinned
       sidebarContent={({ isPinned, setIsPinned, setHeaderAction, isVisible, onToggleVisibility }) => (
         <Sidebar
           activeTab={activeTab}

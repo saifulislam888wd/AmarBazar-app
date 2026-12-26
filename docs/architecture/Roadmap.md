@@ -3,13 +3,45 @@ cd client
 npm run dev
 
 
-
 cd server
 php artisan migrate
 php artisan serve --port=8000
 
 
 http://localhost:8080/phpmyadmin/index.php?route=/sql&db=amarbazar&table=brands&pos=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 client/
 ├── public/

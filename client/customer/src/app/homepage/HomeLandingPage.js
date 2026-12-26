@@ -49,6 +49,7 @@ export default function HomeLandingPage({
             categories={nestedCategories}
             navigateTo={navigateTo}
             addToCart={addToCart}
+            onOpenGift={onOpenGift}
           />
           <HomeProductSections
             categories={nestedCategories}

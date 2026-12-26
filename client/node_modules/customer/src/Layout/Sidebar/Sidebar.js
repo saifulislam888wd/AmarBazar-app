@@ -88,12 +88,12 @@ export default function Sidebar({
           {isExpanded && (
             <nav className="space-y-1 border-t border-slate-700/50 px-2 pb-2 pt-1.5" aria-label="Customer menu">
               {[
-                { id: 'track-order', icon: '📦', label: 'অর্ডার ট্র্যাকিং' },
-                { id: 'wishlist', icon: '♡', label: 'পছন্দের তালিকা' },
-                { id: 'offers', icon: '🎁', label: 'গিফট অফার' },
+                { id: 'track-order', label: 'অর্ডার ট্র্যাকিং' },
+                { id: 'wishlist', label: 'পছন্দের তালিকা' },
+                { id: 'offers', label: 'গিফট অফার' },
               ].map((item) => (
                 <button key={item.id} type="button" onClick={() => setActiveTab(item.id)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${activeTab === item.id ? 'bg-orange-500/20 text-white' : 'text-slate-200 hover:bg-slate-800/60 hover:text-white'}`}>
-                  <span className="w-4 text-center" aria-hidden="true">{item.icon}</span>{item.label}
+                  <span className="h-2 w-2 shrink-0 rounded-full border border-slate-500 bg-slate-700" aria-hidden="true" />{item.label}
                 </button>
               ))}
             </nav>
