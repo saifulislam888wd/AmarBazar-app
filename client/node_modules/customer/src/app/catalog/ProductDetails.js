@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { FaShoppingCart } from 'react-icons/fa';
 import { ArrowLeft, ShieldCheck, Layers, Play, Box, X } from 'lucide-react';
+import { useCart } from '../../context/CartContext';
 import { productAPI } from '../../services/apiService';
 import { getProductDiscountPercentage } from '../../utils/productPricing';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -34,12 +36,19 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
   const [savingReplyId, setSavingReplyId] = useState('');
   const [selectedImage, setSelectedImage] = useState(0);
   const [show3DView, setShow3DView] = useState(false);
+  const [isPackageModalOpen, setIsPackageModalOpen] = useState(false);
+  const [packageQuantities, setPackageQuantities] = useState({});
+  const [selectedPackageColor, setSelectedPackageColor] = useState('');
+  const { cartItems = [], setIsCartOpen } = useCart();
   const unit = product?.attributes?.unit || 'piece';
   const weightBased = Boolean(product?.attributes?.weightBased);
   const quantityStep = weightBased
     ? Math.max(0.001, Number(product?.attributes?.quantityStep) || 0.001)
     : Math.max(1, Math.ceil(Number(product?.attributes?.quantityStep) || 1));
   const currentProductId = product?._id || product?.id || productId || '';
+  const packageVariants = Array.isArray(product?.colorVariants) && product.colorVariants.length
+    ? product.colorVariants
+    : (Array.isArray(product?.attributes?.colorVariants) ? product.attributes.colorVariants : []);
   
   // Swiper ইনস্ট্যান্স ধরার জন্য রেফারেন্স
   const swiperRef = useRef(null);
@@ -233,6 +242,122 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
   const selectedVariantLabel = [selectedSize, selectedColor].filter(Boolean).join(' / ') || null;
   const discountPercentage = getProductDiscountPercentage(product);
   const discounted = discountPercentage > 0;
+  const getVariantAvailableQuantity = (item) => {
+    const stock = Number(item?.stock) || 0;
+    return Math.max(0, weightBased ? stock / 1000 : Math.floor(stock));
+  };
+  const getVariantReservedQuantity = (variantId) => cartItems
+    .filter((cartItem) => String(cartItem._id || cartItem.id) === String(currentProductId))
+    .reduce((total, cartItem) => {
+      if (cartItem.isPackage) {
+        return total + (cartItem.packageItems || []).reduce((packageTotal, packageItem) => (
+          String(packageItem.variantId || '') === String(variantId)
+          && (packageItem.unit || 'piece') === unit
+            ? packageTotal + Number(packageItem.qty || 0) * Number(cartItem.qty || 1)
+            : packageTotal
+        ), 0);
+      }
+
+      return String(cartItem.variantId || cartItem.variant_id || '') === String(variantId)
+        && (cartItem.unit || 'piece') === unit
+        ? total + Number(cartItem.qty || 0)
+        : total;
+    }, 0);
+  const packageColors = [...packageVariants.reduce((colors, item) => {
+    const name = String(item.color || '').trim();
+    const key = name.toLowerCase();
+    if (name && !colors.has(key)) {
+      colors.set(key, { name, colorCode: item.colorCode || '#64748b', available: 0 });
+    }
+    if (name) {
+      colors.get(key).available += Math.max(
+        0,
+        getVariantAvailableQuantity(item) - getVariantReservedQuantity(item.id || item._id || ''),
+      );
+    }
+    return colors;
+  }, new Map()).values()];
+  const visiblePackageVariants = packageVariants.filter((item) => {
+    const color = String(item.color || '').trim();
+    return packageColors.length
+      ? color.toLowerCase() === selectedPackageColor.toLowerCase()
+      : !color;
+  });
+  const packageItems = packageVariants.map((item, index) => {
+    const variantId = String(item.id || item._id || `variant-${index}`);
+    return {
+      variantId: String(item.id || item._id || ''),
+      variantLabel: [item.color, item.size || item.systemOption].filter(Boolean).join(' / ') || `Variant ${index + 1}`,
+      qty: Number(packageQuantities[variantId]) || 0,
+      unit,
+      price: Number(item.price ?? product?.price) || 0,
+      available: Math.max(
+        0,
+        getVariantAvailableQuantity(item) - getVariantReservedQuantity(item.id || item._id || ''),
+      ),
+    };
+  }).filter((item) => item.qty > 0);
+  const packageTotal = packageItems.reduce((total, item) => total + item.price * item.qty, 0);
+  const packageQuantity = packageItems.reduce((total, item) => total + item.qty, 0);
+  const canAddPackage = packageItems.length > 0 && packageItems.every((item) => (
+    item.qty <= item.available
+    && Math.abs(item.qty / quantityStep - Math.round(item.qty / quantityStep)) <= 1e-8
+  ));
+  const packageAvailableStock = packageVariants.reduce(
+    (total, item) => total + Math.max(
+      0,
+      getVariantAvailableQuantity(item) - getVariantReservedQuantity(item.id || item._id || ''),
+    ),
+    0,
+  );
+  const displayedStock = packageVariants.length ? packageAvailableStock : availableStock;
+
+  useEffect(() => {
+    if (!isPackageModalOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsPackageModalOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isPackageModalOpen]);
+
+  const handleDirectAddToCart = () => {
+    addToCart?.({
+      ...product,
+      price: selectedUnitPrice,
+      selectedColor: variant?.color,
+      selectedVariantId: variant?.id || variant?._id,
+      variantId: variant?.id || variant?._id,
+      variantLabel: selectedVariantLabel,
+      unit,
+      images: images.filter((item) => item.type === 'image').map((item) => item.url),
+    }, quantity);
+  };
+
+  const handleChoosePackage = () => {
+    setPackageQuantities({});
+    setSelectedPackageColor(String(packageVariants.find((item) => item.color)?.color || '').trim());
+    setIsPackageModalOpen(true);
+  };
+
+  const addSelectedPackage = () => {
+    if (!canAddPackage) return;
+    addToCart?.(product, 1, {
+      isPackage: true,
+      packageItems,
+      unit: 'package',
+      price: packageTotal,
+      basePrice: Number(product?.price) || 0,
+    });
+    setIsCartOpen?.(true);
+    setIsPackageModalOpen(false);
+    setPackageQuantities({});
+  };
 
   const submitReview = async (event) => {
     event.preventDefault(); setReviewError('');
@@ -528,35 +653,176 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
           <div className="mt-8 border-t border-gray-100 pt-6">
             <div className="flex items-center gap-2 text-xs font-semibold mb-4">
               <ShieldCheck className="w-4 h-4 text-green-600" /> 
-              <span className={availableStock ? 'text-emerald-600' : 'text-red-600'}>
-                {availableStock ? `100% Authentic Product | ${availableStock.toLocaleString('en-BD', { maximumFractionDigits: 3 })} ${unit} in stock` : 'Out of stock'}
+              <span className={displayedStock ? 'text-emerald-600' : 'text-red-600'}>
+                {displayedStock ? `100% Authentic Product | ${displayedStock.toLocaleString('en-BD', { maximumFractionDigits: 3 })} ${unit} in stock` : 'Out of stock'}
               </span>
             </div>
 
             {!isAdmin && (
-              <div className="flex gap-3">
-                <input 
-                  type="number" 
-                  min={quantityStep} 
-                  max={availableStock || 1} 
-                  step={quantityStep}
-                  value={quantity} 
-                  onChange={(e) => setQuantity(Math.min(availableStock || quantityStep, Math.max(0, Number(e.target.value))))} 
-                  className="w-20 rounded-xl border border-gray-200 p-2 text-center font-semibold" 
-                />
-                <button 
-                  disabled={!availableStock || quantity <= 0 || !hasValidQuantityStep || (product.colorVariants?.length > 0 && !variant)} 
-                  type="button" 
-                  onClick={() => addToCart?.({ ...product, price: selectedUnitPrice, selectedColor: variant?.color, selectedVariantId: variant?.id || variant?._id, variantId: variant?.id || variant?._id, variantLabel: selectedVariantLabel, unit, images: images.filter((item) => item.type === 'image').map((item) => item.url) }, quantity)} 
-                  className="w-full md:w-auto bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-3 rounded-xl flex items-center justify-center gap-3 transition shadow-lg shadow-orange-600/20 disabled:opacity-50"
+              <div className="flex flex-wrap gap-3">
+
+                <button
+                  disabled={!availableStock || quantity <= 0 || !hasValidQuantityStep || (product.colorVariants?.length > 0 && !variant)}
+                  type="button"
+                  onClick={handleDirectAddToCart}
+                  className="flex bg-orange-600 hover:bg-orange-700 text-white font-bold px-5 py-3 rounded-xl flex items-center justify-center gap-3 transition shadow-lg shadow-orange-600/20 disabled:opacity-50"
                 >
-                  <FaShoppingCart /> Add {unit} to Shopping Cart
+                  <FaShoppingCart/>
                 </button>
+                {packageVariants.length > 0 && (
+                  <button
+                    disabled={packageAvailableStock <= 0}
+                    type="button"
+                    onClick={handleChoosePackage}
+                    className="flex rounded-xl border-2 border-orange-600 bg-white px-5 py-3 font-bold text-orange-700 transition hover:bg-orange-50 disabled:opacity-50"
+                  >
+                    Choose Package
+                  </button>
+                )}
               </div>
             )}
           </div>
         </div>
       </section>
+
+      {isPackageModalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6"
+          onClick={() => setIsPackageModalOpen(false)}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-details-package-title"
+            onClick={(event) => event.stopPropagation()}
+            className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+          >
+            <header className="flex items-start justify-between gap-4 border-b border-slate-200 p-4 sm:p-6">
+              <div>
+                <h2 id="product-details-package-title" className="text-lg font-bold text-slate-900">Choose package contents</h2>
+                <p className="mt-1 text-sm text-slate-600">{product.name}</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close package selection"
+                onClick={() => setIsPackageModalOpen(false)}
+                className="rounded-full bg-slate-100 p-2 text-slate-600 hover:bg-slate-200"
+              >
+                <X size={18} />
+              </button>
+            </header>
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
+              {packageColors.length > 0 && (
+                <div>
+                  <p className="mb-2 text-sm font-semibold text-slate-700">
+                    Color: <span className="font-normal">{selectedPackageColor || 'Select color'}</span>
+                  </p>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Choose package color">
+                    {packageColors.map((color) => {
+                      const isActive = color.name.toLowerCase() === selectedPackageColor.toLowerCase();
+                      return (
+                        <button
+                          key={color.name}
+                          type="button"
+                          onClick={() => setSelectedPackageColor(color.name)}
+                          aria-pressed={isActive}
+                          title={`${color.name}: ${color.available} ${unit} available`}
+                          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                            isActive
+                              ? 'border-orange-500 bg-orange-50 text-orange-800 ring-2 ring-orange-200'
+                              : 'border-slate-200 bg-white text-slate-700 hover:border-orange-300'
+                          }`}
+                        >
+                          <span className="h-5 w-5 rounded-full border border-black/10 shadow-sm" style={{ backgroundColor: color.colorCode }} />
+                          <span>{color.name}</span>
+                          <span className="text-[10px] text-slate-500">{color.available}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              <div className="overflow-hidden rounded-xl border border-slate-200">
+                <div className="hidden grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-4 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-500 sm:grid">
+                  <span>Variant</span><span>Price</span><span>Available</span><span>Quantity</span>
+                </div>
+                <div className="divide-y divide-slate-100">
+                  {visiblePackageVariants.map((item, index) => {
+                    const variantId = String(item.id || item._id || `variant-${index}`);
+                    const available = Math.max(
+                      0,
+                      getVariantAvailableQuantity(item) - getVariantReservedQuantity(item.id || item._id || ''),
+                    );
+                    const label = [item.color, item.size || item.systemOption].filter(Boolean).join(' / ') || `Variant ${index + 1}`;
+                    const price = Number(item.price ?? product.price) || 0;
+                    return (
+                      <div key={variantId} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:gap-4 sm:px-4">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-slate-800">{label}</p>
+                          <p className="mt-0.5 text-xs text-slate-500 sm:hidden">
+                            ৳{price.toLocaleString('en-BD')} · {available} {unit} available
+                          </p>
+                        </div>
+                        <span className="hidden text-sm font-medium text-slate-700 sm:block">৳{price.toLocaleString('en-BD')}</span>
+                        <span className="hidden text-xs text-slate-500 sm:block">{available} {unit}</span>
+                        <input
+                          type="number"
+                          min="0"
+                          max={available}
+                          step={quantityStep}
+                          value={packageQuantities[variantId] ?? ''}
+                          disabled={available < quantityStep}
+                          onChange={(event) => setPackageQuantities((current) => ({
+                            ...current,
+                            [variantId]: event.target.value,
+                          }))}
+                          aria-label={`${label} package quantity`}
+                          className="w-24 rounded-lg border border-slate-300 p-2 text-sm disabled:bg-slate-100"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              {packageItems.length > 0 && (
+                <div className="rounded-xl bg-orange-50 p-3">
+                  <p className="text-xs font-bold text-orange-900">Selected package</p>
+                  <ul className="mt-2 space-y-1">
+                    {packageItems.map((item) => (
+                      <li key={item.variantId} className="flex justify-between gap-3 text-xs text-slate-700">
+                        <span>{item.variantLabel} × {item.qty} {unit}</span>
+                        <span className="shrink-0 font-semibold">৳{(item.price * item.qty).toLocaleString('en-BD')}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 flex justify-between border-t border-orange-200 pt-2 text-sm font-bold text-orange-900">
+                    <span>Package total ({packageQuantity} {unit})</span>
+                    <span>৳{packageTotal.toLocaleString('en-BD')}</span>
+                  </p>
+                </div>
+              )}
+            </div>
+            <footer className="flex gap-3 border-t border-slate-200 p-4 sm:p-6">
+              <button
+                type="button"
+                onClick={() => setIsPackageModalOpen(false)}
+                className="flex-1 rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={addSelectedPackage}
+                disabled={!canAddPackage}
+                className="flex-1 rounded-xl bg-orange-500 px-4 py-3 font-bold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-slate-300"
+              >
+                Add Package · ৳{packageTotal.toLocaleString('en-BD')}
+              </button>
+            </footer>
+          </section>
+        </div>,
+        document.body
+      )}
 
       {/* Tabs & Content Section */}
       <section className="container mx-auto border-t border-white/50 py-6">

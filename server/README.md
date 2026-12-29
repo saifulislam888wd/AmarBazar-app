@@ -85,7 +85,9 @@ customer token.
 Customer checkout uses `POST /api/customer/orders`; on successful order creation,
 the shipping address and phone are saved to the customer's profile in the same
 database transaction. Customers can retrieve the saved address from
-`GET /api/customer/profile`, and admins manage orders under
+`GET /api/customer/profile` and update it with
+`PATCH /api/customer/profile/shipping-address`. Both profile routes require
+customer authentication. Admins manage orders under
 `/api/{MANAGEMENT_API_PREFIX}/admin/orders`. Online payment gateways are not
 configured; checkout currently supports cash on delivery.
 

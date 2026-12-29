@@ -15,7 +15,7 @@ class ExportCatalogSnapshots extends Command
         $snapshot = $snapshots->export();
 
         $this->info('Catalog JSON snapshots exported.');
-        $this->line('Categories: '.count($snapshot['categories']));
+        $this->line('Categories: '.(int) ($snapshot['categoryCount'] ?? 0));
         $this->line('Products: '.count($snapshot['products']));
 
         return self::SUCCESS;

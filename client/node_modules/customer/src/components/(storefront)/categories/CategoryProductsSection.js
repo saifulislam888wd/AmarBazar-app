@@ -1,9 +1,10 @@
 
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { SwiperSlide } from 'swiper/react';
 
 import ProductCard from '../ProductCard/ProductCard';
 import SwiperSectionWithArrows from '../../../app/Customer/SwiperSectionWithArrows';
+import categoryDefaultImage from '../../../../../shared/assets/Logos/Categories-logo.png';
 
 // Utilities
 const getId = item => item?.id ?? item?._id;
@@ -25,7 +26,9 @@ const StatusMessage = ({ children }) => (
 
 // Category Image Card
 export const CategoryImageCard = memo(({ category, onSelect }) => {
-  const { name, backgroundImage, icon } = category;
+  const { name, backgroundImage } = category;
+  const [loadedBackground, setLoadedBackground] = useState('');
+  const isBackgroundLoaded = Boolean(backgroundImage) && loadedBackground === backgroundImage;
 
   return (
     <button
@@ -35,29 +38,37 @@ export const CategoryImageCard = memo(({ category, onSelect }) => {
       className="group mx-auto flex w-32 flex-col items-center rounded-xl text-center"
     >
       <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-xl">
-        {backgroundImage ? (
+        <img
+          src={categoryDefaultImage}
+          alt={backgroundImage ? '' : name}
+          aria-hidden={Boolean(backgroundImage)}
+          loading="lazy"
+          draggable={false}
+          className={`absolute inset-0 h-full w-full -translate-y-1 object-contain object-bottom transition-opacity duration-300 ${isBackgroundLoaded ? 'opacity-0' : 'opacity-50'}`}
+        />
+
+        {backgroundImage && (
           <>
             <img
               src={backgroundImage}
               alt={name}
               loading="lazy"
               draggable={false}
-              className="absolute inset-0 h-full w-full object-contain"
+              onLoad={() => setLoadedBackground(backgroundImage)}
+              className={`absolute inset-0 h-full w-full -translate-y-1 object-contain object-bottom transition-opacity duration-300 ${isBackgroundLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/20 via-slate-950/10 to-transparent"
-            />
+            {isBackgroundLoaded && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/20 via-slate-950/10 to-transparent"
+              />
+            )}
           </>
-        ) : (
-          <span className="text-5xl transition-transform duration-300 group-hover:scale-110">
-            {icon || '📁'}
-          </span>
         )}
       </div>
 
-      <span className="w-full truncate p-1 text-sm font-bold text-slate-800 transition-colors group-hover:text-orange-600 sm:text-base">
+      <span className="w-full truncate p-1 text-sm text-white transition-colors group-hover:text-orange-100 sm:text-base">
         {name}
       </span>
     </button>

@@ -21,6 +21,7 @@ const sellerAuthApi = axios.create({
 });
 
 const managementApiBaseUrl = import.meta.env.NEXT_PUBLIC_MANAGEMENT_API_BASE_URL || import.meta.env.VITE_MANAGEMENT_API_BASE_URL || 'http://localhost:8000/api';
+const catalogSnapshotBaseUrl = managementApiBaseUrl.replace(/\/api\/?$/, '');
 const catalogApi = axios.create({
   baseURL: managementApiBaseUrl,
   timeout: 20000,
@@ -169,8 +170,8 @@ managementApi.interceptors.request.use((config) => {
 
 // à¦•à§à¦¯à¦¾à¦Ÿà¦¾à¦—à¦°à¦¿ à¦¸à¦®à§à¦ªà¦°à§à¦•à¦¿à¦¤ à¦à¦ªà¦¿à¦†à¦‡ à¦•à¦²
 export const categoryAPI = {
-  getAll: async () => {
-    const response = await catalogApi.get('/catalog/categories');
+  getAll: async ({ signal } = {}) => {
+    const response = await catalogApi.get('/catalog/categories', { signal });
     return { ...response, data: (response.data.data || []).map(normalizeCategory) };
   },
   getAllForAdmin: async () => {
@@ -461,8 +462,7 @@ export const productAPI = {
     }
 
     productAPI._staticSnapshotRequest = (async () => {
-    const staticBaseUrl = API_BASE_URL.replace(/\/api\/?$/, '');
-    const response = await fetch(`${staticBaseUrl}/catalog-snapshots/products.json`, { headers: { Accept: 'application/json' } });
+    const response = await fetch(`${catalogSnapshotBaseUrl}/catalog-snapshots/products.json`, { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Static product snapshot returned ${response.status}`);
     const payload = await response.json();
       const result = {
@@ -503,8 +503,7 @@ export const productAPI = {
   },
   getById: async (id) => {
     try {
-      const staticBaseUrl = API_BASE_URL.replace(/\/api\/?$/, '');
-      const staticResponse = await fetch(`${staticBaseUrl}/catalog-snapshots/products.json`, {
+      const staticResponse = await fetch(`${catalogSnapshotBaseUrl}/catalog-snapshots/products.json`, {
         headers: { Accept: 'application/json' },
       });
       if (staticResponse.ok) {

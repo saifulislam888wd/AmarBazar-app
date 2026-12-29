@@ -37,6 +37,10 @@ Route::post('/register', [AuthController::class, 'register'])->middleware('throt
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 Route::post('/google-auth', [AuthController::class, 'googleLogin'])->middleware('throttle:10,1');
 Route::post('/coupons/validate', [CustomerCouponController::class, 'validate'])->middleware('throttle:30,1');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/customer/profile', [AuthController::class, 'profile']);
+    Route::patch('/customer/profile/shipping-address', [AuthController::class, 'updateShippingAddress']);
+});
 Route::middleware('auth:sanctum')->prefix('customer/orders')->group(function () {
     Route::get('/', [CustomerOrderController::class, 'index']);
     Route::post('/', [CustomerOrderController::class, 'store']);

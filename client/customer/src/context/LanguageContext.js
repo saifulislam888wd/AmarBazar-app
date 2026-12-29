@@ -7,6 +7,12 @@ const ignoredTags = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'OPTION'
 const bengaliCharacters = /[\u0980-\u09FF]/;
 const latinCharacters = /[A-Za-z]/;
 
+const getSavedLanguage = () => {
+  if (typeof window === 'undefined') return null;
+  const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  return savedLanguage === 'en' || savedLanguage === 'bn' ? savedLanguage : null;
+};
+
 const getTranslatableTextNodes = (root, language, translatedValues) => {
   const nodes = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -30,16 +36,12 @@ const translateText = async (text, language) => {
 };
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguageState] = useState('en');
+  const [language, setLanguageState] = useState(() => getSavedLanguage() || 'en');
+  const [hasLanguageSelection, setHasLanguageSelection] = useState(() => getSavedLanguage() !== null);
   const [isTranslatorReady, setIsTranslatorReady] = useState(false);
   const translatedValues = useRef(new WeakMap());
   const activeLanguage = useRef(language);
   const translationUnavailable = useRef(false);
-
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (savedLanguage === 'en' || savedLanguage === 'bn') setLanguageState(savedLanguage);
-  }, []);
 
   const translateNodes = async (nodes, targetLanguage) => {
     if (translationUnavailable.current) return;
@@ -77,6 +79,11 @@ export const LanguageProvider = ({ children }) => {
   useEffect(() => {
     activeLanguage.current = language;
     translationUnavailable.current = false;
+    if (!hasLanguageSelection) {
+      setIsTranslatorReady(true);
+      return;
+    }
+
     const translatePage = (root = document.body) => {
       const nodes = getTranslatableTextNodes(root, language, translatedValues.current);
       if (nodes.length) translateNodes(nodes, language);
@@ -107,13 +114,14 @@ export const LanguageProvider = ({ children }) => {
       window.clearTimeout(mutationTimer);
       observer.disconnect();
     };
-  }, [language]);
+  }, [language, hasLanguageSelection]);
 
   const setLanguage = (nextLanguage) => {
     if (nextLanguage !== 'en' && nextLanguage !== 'bn') return;
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
     translatedValues.current = new WeakMap();
     activeLanguage.current = nextLanguage;
+    setHasLanguageSelection(true);
     setLanguageState(nextLanguage);
   };
 

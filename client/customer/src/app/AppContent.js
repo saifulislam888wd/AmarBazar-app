@@ -269,7 +269,9 @@ const AppContent = () => {
       if (bootstrapRequestRef.current && !snapshotLoadedRef.current) {
         return () => controller.abort();
       }
-      if (activeTab === 'home' || activeTab === 'popular-products' || activeTab === 'all-products') {
+      if (activeTab === 'all-categories') {
+        setIsLoading(false);
+      } else if (activeTab === 'home' || activeTab === 'popular-products' || activeTab === 'all-products') {
         if (bootstrapRequestRef.current) return () => controller.abort();
         fetchProducts('', controller.signal);
       } else if (currentCategory) {
@@ -315,15 +317,24 @@ const AppContent = () => {
           const snapshotResponse = await productAPI.getSnapshot({ signal: controller.signal });
           if (!isCurrent) return;
 
-          const snapshotCategories = snapshotResponse.data.categories || [];
           const snapshotProducts = snapshotResponse.data.products || [];
           const snapshotGroups = snapshotResponse.data.productsByCategory || {};
 
           snapshotProductsRef.current = snapshotProducts;
           snapshotLoadedRef.current = true;
           setProductsByCategory(snapshotGroups);
-          setCategories(buildCategoryTree(snapshotCategories));
-          saveCachedCategoryTree(buildCategoryTree(snapshotCategories));
+          try {
+            const { data } = await categoryAPI.getAll({ signal: controller.signal });
+            if (isCurrent) {
+              const categoryTree = buildCategoryTree(data || []);
+              setCategories(categoryTree);
+              saveCachedCategoryTree(categoryTree);
+            }
+          } catch (categoryError) {
+            if (categoryError.name !== 'CanceledError') {
+              console.error('ক্যাটাগরি ডাটাবেজ API থেকে লোড করা যায়নি:', categoryError);
+            }
+          }
           setProducts(snapshotProducts);
           productCache.current.set('', snapshotProducts);
           savePersistedCatalog('home', snapshotProducts);
@@ -623,6 +634,7 @@ const AppContent = () => {
     const pageLabels = {
       'popular-products': 'জনপ্রিয় পণ্য',
       'all-products': 'সকল পণ্য',
+      'all-categories': 'সকল ক্যাটাগরি',
       wishlist: 'পছন্দের তালিকা',
       offers: 'গিফট অফার',
       profile: 'আমার প্রোফাইল',

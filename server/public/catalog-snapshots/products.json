@@ -1,638 +1,42 @@
 {
-    "exportedAt": "2026-12-26T19:57:38+00:00",
-    "categories": [
-        {
-            "_id": "4fda1db8-2f5c-4b1c-b633-60a3a801bbdf",
-            "name": "Art Supplies",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "c67e644f-2134-4935-82d6-98eaf27867e4",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "24a78be3-4deb-4735-a39b-e96fdd457ea1",
-            "name": "Bags & Travel",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "a6486323-b3d9-4529-8c68-3707a4b1ce61",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "ce1e8e4f-7d5e-41a0-a86c-dfd1396c2da9",
-            "name": "Bags & Wallets",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "24a78be3-4deb-4735-a39b-e96fdd457ea1",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "4b517266-518e-456b-8a35-ede531800002",
-            "name": "Beds",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "4daf6c2c-3187-40df-afd7-e42f896ab088",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "ee828ae2-3b53-4210-9090-122bb994b5f1",
-            "name": "Cookware",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": "d7cf69ae-f00a-411f-a80d-722c7f801e27",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "b947f47b-32b8-4851-b575-c4ac3c185770",
-            "name": "hgjhj",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/W5pK9zbd3godnQeacOUtGH042d6sJa5RrkOjaqey.png",
-            "parent_id": "31dcedf3-bda4-4b4e-b057-aab9fb807b79",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-            "name": "hgjhj (Copy)",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/W5pK9zbd3godnQeacOUtGH042d6sJa5RrkOjaqey.png",
-            "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "9f9129fe-edb3-4d85-a002-01e179f0211a",
-            "name": "Hijabs",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "f84ce406-55a1-4b2c-9279-b1976a85520f",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "f22deb1b-f759-4757-bc4b-14a908194299",
-            "name": "Men's & Boys' Fashion1",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "e8707a8b-a084-414b-9772-58faf0546e56",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "e4e3a6f1-987f-40eb-9b10-55eee7a138c5",
-            "name": "Mobiles & Tablets",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/oZkJEpteHZHZlMTzoJMWpEDRO9RsHvz4UJtXZLdz.jpg",
-            "parent_id": "2f26907c-269d-4e2b-b73e-8e35d1bf11f7",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "c9d96df2-aaf5-400a-a2eb-e06c89123843",
-            "name": "Natural Remedies",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "101f0ffc-7802-40cc-a162-b12d958b9b77",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "32d0e781-b00b-4f0b-a938-e851553fe74b",
-            "name": "Skin Care",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "46b3d073-b3dc-46c7-9f0b-590053b66b07",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "d757f150-d1d6-4c0f-bb6f-4ea9cd3e3308",
-            "name": "Tops",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "9f1881e9-2cab-4329-ad2e-d5e13a489cc2",
-            "name": "Toys & Games",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/08lhP67HnRmBkcP2gdznBKDYNkYSmYkp3wD2t2db.jpg",
-            "parent_id": "639edfc5-de68-45ca-99e9-841b36352a40",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6",
-            "name": "Western Wear",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "61ee6aa9-19ea-440e-892a-d6d79ba70051",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "61ee6aa9-19ea-440e-892a-d6d79ba70051",
-            "name": "Women's & Girls' Clothing",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "4a551879-4cca-48aa-a00e-76ac860c19c3",
-            "name": "Women's & Girls' Shoes",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "a765e0fd-7cf4-40d8-8622-33ab6e895e78",
-            "sort_order": 0,
-            "is_active": true
-        },
-        {
-            "_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
-            "name": "Abayas & Long Dresses",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "f84ce406-55a1-4b2c-9279-b1976a85520f",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "93ba2855-c9f7-46cc-b796-f387711ade39",
-            "name": "Backpacks bags",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "24a78be3-4deb-4735-a39b-e96fdd457ea1",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "701b2e18-50c2-442e-b184-0b8bd7f95cd0",
-            "name": "Cameras & Optics",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "2f26907c-269d-4e2b-b73e-8e35d1bf11f7",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "e28b3ef0-ba16-455c-b05e-af0560738313",
-            "name": "Craft Supplies",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "c67e644f-2134-4935-82d6-98eaf27867e4",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "bd078912-b019-4b78-a0d2-71702e55e77f",
-            "name": "Diapers",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/08lhP67HnRmBkcP2gdznBKDYNkYSmYkp3wD2t2db.jpg",
-            "parent_id": "639edfc5-de68-45ca-99e9-841b36352a40",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "6d11df0e-eccb-4a9f-89ac-002870c339f1",
-            "name": "Dinnerware",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": "d7cf69ae-f00a-411f-a80d-722c7f801e27",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "6abe40de-de1c-4d44-9ddf-403839a1a491",
-            "name": "Footwear",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "a6486323-b3d9-4529-8c68-3707a4b1ce61",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "e50f1d83-9125-4b66-b542-141200e225d5",
-            "name": "Innerwear",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "61ee6aa9-19ea-440e-892a-d6d79ba70051",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "96bcc292-da60-482d-a1df-5b19999171d1",
-            "name": "Makeup",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "46b3d073-b3dc-46c7-9f0b-590053b66b07",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "0e3e1c8c-7c5c-4a18-926a-862650109f44",
-            "name": "Mattresses",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "4daf6c2c-3187-40df-afd7-e42f896ab088",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "e8707a8b-a084-414b-9772-58faf0546e56",
-            "name": "Men's & Boys' Clothing",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "149f5439-1a05-441a-8d5d-fd292749c688",
-            "name": "Men's & Boys' Fashion1 (Copy)",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "e8707a8b-a084-414b-9772-58faf0546e56",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "9ba99751-4e50-46fb-9120-364acd7432d2",
-            "name": "Men's & Boys' Shoes",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "a765e0fd-7cf4-40d8-8622-33ab6e895e78",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "a69c27fa-362f-49c3-bbc3-583ac628cc34",
-            "name": "T-Shirts",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6",
-            "sort_order": 1,
-            "is_active": true
-        },
-        {
-            "_id": "728ba651-e33c-4ea1-b7ba-e5044242f19f",
-            "name": "Beauty Tools",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "46b3d073-b3dc-46c7-9f0b-590053b66b07",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "b8278dfe-9018-4852-9d01-f2139929aed3",
-            "name": "Computer & Laptop Accessories",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "2f26907c-269d-4e2b-b73e-8e35d1bf11f7",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "8a7dcff4-5c41-49cb-b6f3-1b79e772764e",
-            "name": "Dresses",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "1dc6578a-1f8b-41ad-bcb1-dac70cd5bc42",
-            "name": "Fassion & Lifestyle",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": null,
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "3395c183-ca09-4ae5-9898-964a94d4251a",
-            "name": "Kitchen Storage",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": "d7cf69ae-f00a-411f-a80d-722c7f801e27",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "bfdd47b9-7709-4b4c-8eec-8bade48995b8",
-            "name": "Laptop Bags & Cases",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "24a78be3-4deb-4735-a39b-e96fdd457ea1",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "a765e0fd-7cf4-40d8-8622-33ab6e895e78",
-            "name": "Shoes",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "a6486323-b3d9-4529-8c68-3707a4b1ce61",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "88673ad3-e680-4071-b9e9-94c4111d946d",
-            "name": "Traditional Wear",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "61ee6aa9-19ea-440e-892a-d6d79ba70051",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "0b677b70-cbfc-4f70-961f-a3316a580245",
-            "name": "Wardrobes",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "4daf6c2c-3187-40df-afd7-e42f896ab088",
-            "sort_order": 2,
-            "is_active": true
-        },
-        {
-            "_id": "722ae2ae-c39e-4629-a1d7-6fc0263042bb",
-            "name": "Hair Care",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "46b3d073-b3dc-46c7-9f0b-590053b66b07",
-            "sort_order": 3,
-            "is_active": true
-        },
-        {
-            "_id": "a4dcaf12-a166-497d-828b-a7027a27f873",
-            "name": "Luggage",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "24a78be3-4deb-4735-a39b-e96fdd457ea1",
-            "sort_order": 3,
-            "is_active": true
-        },
-        {
-            "_id": "f84ce406-55a1-4b2c-9279-b1976a85520f",
-            "name": "Muslim Wear",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "61ee6aa9-19ea-440e-892a-d6d79ba70051",
-            "sort_order": 3,
-            "is_active": true
-        },
-        {
-            "_id": "a6486323-b3d9-4529-8c68-3707a4b1ce61",
-            "name": "Shoes & Bags Accessories",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 3,
-            "is_active": true
-        },
-        {
-            "_id": "05f60040-2199-4b79-b217-ec7fdffa5c47",
-            "name": "Skirts",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6",
-            "sort_order": 3,
-            "is_active": true
-        },
-        {
-            "_id": "c28a9b00-414b-4f85-8e80-bebdf2f77bfe",
-            "name": "Sofas",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "4daf6c2c-3187-40df-afd7-e42f896ab088",
-            "sort_order": 3,
-            "is_active": true
-        },
-        {
-            "_id": "639edfc5-de68-45ca-99e9-841b36352a40",
-            "name": "Mother & Babys",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/08lhP67HnRmBkcP2gdznBKDYNkYSmYkp3wD2t2db.jpg",
-            "parent_id": null,
-            "sort_order": 4,
-            "is_active": true
-        },
-        {
-            "_id": "1ee04a9c-b2eb-4db1-b9e8-bfb78308700c",
-            "name": "Travel Accessories",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": "24a78be3-4deb-4735-a39b-e96fdd457ea1",
-            "sort_order": 4,
-            "is_active": true
-        },
-        {
-            "_id": "2f26907c-269d-4e2b-b73e-8e35d1bf11f7",
-            "name": "Electronic Devices",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": null,
-            "sort_order": 5,
-            "is_active": true
-        },
-        {
-            "_id": "02a8752b-cb92-44a0-8204-6059193473e3",
-            "name": "Electronic Accessories",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": null,
-            "sort_order": 6,
-            "is_active": true
-        },
-        {
-            "_id": "31dcedf3-bda4-4b4e-b057-aab9fb807b79",
-            "name": "Foods",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/W1X2U5gzYzpx0mPut5w7ULFnqiV4hl72Prl8A2uG.png",
-            "parent_id": null,
-            "sort_order": 7,
-            "is_active": true
-        },
-        {
-            "_id": "adbc6272-75e0-45f6-8d0a-89f4f1118496",
-            "name": "Groceries",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/W1X2U5gzYzpx0mPut5w7ULFnqiV4hl72Prl8A2uG.png",
-            "parent_id": null,
-            "sort_order": 8,
-            "is_active": true
-        },
-        {
-            "_id": "d7cf69ae-f00a-411f-a80d-722c7f801e27",
-            "name": "Kitchen & Dining Appliance",
-            "description": null,
-            "icon": "📁",
-            "background_image": "http://localhost:8000/storage/catalog/jBgVNdfG6Ftw6gV3ADYoGaA8bzclOpRJyC5VmKVX.webp",
-            "parent_id": null,
-            "sort_order": 9,
-            "is_active": true
-        },
-        {
-            "_id": "6e5bbc61-589f-4c94-870d-e0299bfd22ab",
-            "name": "Tools & Diy Crafts",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 10,
-            "is_active": true
-        },
-        {
-            "_id": "46b3d073-b3dc-46c7-9f0b-590053b66b07",
-            "name": "Health & Beauty",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 11,
-            "is_active": true
-        },
-        {
-            "_id": "101f0ffc-7802-40cc-a162-b12d958b9b77",
-            "name": "Health & Pharmacy",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 12,
-            "is_active": true
-        },
-        {
-            "_id": "950ff1ac-4302-4701-81c2-8efd25ba206a",
-            "name": "Sports, Outdoor & Travel",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 13,
-            "is_active": true
-        },
-        {
-            "_id": "56d20b1f-fda6-474e-8836-5f8cef411a23",
-            "name": "Automotive & Motorbike",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 14,
-            "is_active": true
-        },
-        {
-            "_id": "c67e644f-2134-4935-82d6-98eaf27867e4",
-            "name": "Stationery, Office & Crafts",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 15,
-            "is_active": true
-        },
-        {
-            "_id": "4daf6c2c-3187-40df-afd7-e42f896ab088",
-            "name": "Furniture",
-            "description": null,
-            "icon": "📁",
-            "background_image": null,
-            "parent_id": null,
-            "sort_order": 16,
-            "is_active": true
-        }
-    ],
+    "exportedAt": "2026-12-28T07:47:50+00:00",
+    "categoryCount": 60,
     "products": [
         {
             "id": 26,
             "_id": "b4f4ce80-6c77-47b2-99a9-388cfda94355",
-            "name": "l;;l",
+            "name": "fgutuuy",
             "sku": "LL-190564",
             "image_url": "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
             "description": null,
             "price": "55.00",
-            "stock": 0,
-            "category_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-            "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
+            "stock": 11074000,
+            "category_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
+            "brand_id": "c393417c-a925-4b67-a960-0f63cd536931",
             "assigned_employee_id": null,
             "is_active": true,
             "created_at": "2026-12-18T11:05:43.000000Z",
-            "updated_at": "2026-12-22T15:01:08.000000Z",
+            "updated_at": "2026-12-27T12:02:03.000000Z",
             "discount_percentage": "0.00",
             "attributes": {
                 "compareAtPrice": 55,
                 "unit": "kg",
-                "productType": "general",
+                "productType": "fashion",
                 "productionDate": null,
                 "expiryDate": null,
                 "weightBased": true,
                 "quantityStep": 0.001,
                 "images": [
-                    "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif"
+                    "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
+                    "http://localhost:8000/storage/catalog/OLDclFnEADIJEI0IRWK42QZcW0DbPx3HZNCiJ2nr.jpg"
                 ],
                 "gallery": [
                     {
                         "url": "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
+                        "type": "image"
+                    },
+                    {
+                        "url": "http://localhost:8000/storage/catalog/OLDclFnEADIJEI0IRWK42QZcW0DbPx3HZNCiJ2nr.jpg",
                         "type": "image"
                     }
                 ],
@@ -642,7 +46,7 @@
                         "color": "tytytr",
                         "size": "L",
                         "price": 55,
-                        "stock": 0,
+                        "stock": 5544000,
                         "images": [
                             "http://localhost:8000/storage/catalog/wFCMwRx2yUCdZ00JyNtVRaZNrgvo1KFCVyffWlsd.jpg"
                         ]
@@ -652,9 +56,29 @@
                         "color": "tytytr",
                         "size": "XL",
                         "price": 55,
-                        "stock": 0,
+                        "stock": 4545000,
                         "images": [
                             "http://localhost:8000/storage/catalog/wFCMwRx2yUCdZ00JyNtVRaZNrgvo1KFCVyffWlsd.jpg"
+                        ]
+                    },
+                    {
+                        "id": "ghghgh-XXL-1798372740609-a45l",
+                        "color": "ghghgh",
+                        "size": "XXL",
+                        "price": 55,
+                        "stock": 443000,
+                        "images": [
+                            "http://localhost:8000/storage/catalog/GlnsIVyNFjHEHCXx6rXd7DADKABAOlPyufPwpsV0.jpg"
+                        ]
+                    },
+                    {
+                        "id": "ghghgh-3XL-1798372740609-gdbz",
+                        "color": "ghghgh",
+                        "size": "3XL",
+                        "price": 55,
+                        "stock": 542000,
+                        "images": [
+                            "http://localhost:8000/storage/catalog/GlnsIVyNFjHEHCXx6rXd7DADKABAOlPyufPwpsV0.jpg"
                         ]
                     }
                 ],
@@ -675,13 +99,13 @@
             "seo_title": "l;;l",
             "seo_description": null,
             "category": {
-                "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-                "name": "hgjhj (Copy)",
-                "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770"
+                "_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
+                "name": "Abayas & Long Dresses",
+                "parent_id": "f84ce406-55a1-4b2c-9279-b1976a85520f"
             },
             "brand": {
-                "_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
-                "name": "PRAN"
+                "_id": "c393417c-a925-4b67-a960-0f63cd536931",
+                "name": "SKF"
             },
             "assigned_employee": null
         },
@@ -1232,7 +656,7 @@
             "image_url": null,
             "description": "Adhesive metal sticker\nStrong glue: it is not easy to remove\nThickness:0.05-0.07MM, easy and strong to stick and good look\nApp log best for moblile macbook and IPAD\nMaterial: nickel meta\n#Apple Stikar Logo\n\nAdhesive metal sticker\nStrong glue: it is not easy to remove\nThickness:0.05-0.07MM, easy and strong to stick and good look\nApp log best for moblile macbook and IPAD\nMaterial: nickel meta\n#Apple Stikar Logo",
             "price": "1643.50",
-            "stock": 50,
+            "stock": 49,
             "category_id": null,
             "brand_id": null,
             "assigned_employee_id": null,
@@ -1383,37 +807,42 @@
         }
     ],
     "productsByCategory": {
-        "7f99e1be-0714-4580-80a5-36c841c35525": [
+        "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65": [
             {
                 "id": 26,
                 "_id": "b4f4ce80-6c77-47b2-99a9-388cfda94355",
-                "name": "l;;l",
+                "name": "fgutuuy",
                 "sku": "LL-190564",
                 "image_url": "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
                 "description": null,
                 "price": "55.00",
-                "stock": 0,
-                "category_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-                "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
+                "stock": 11074000,
+                "category_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
+                "brand_id": "c393417c-a925-4b67-a960-0f63cd536931",
                 "assigned_employee_id": null,
                 "is_active": true,
                 "created_at": "2026-12-18T11:05:43.000000Z",
-                "updated_at": "2026-12-22T15:01:08.000000Z",
+                "updated_at": "2026-12-27T12:02:03.000000Z",
                 "discount_percentage": "0.00",
                 "attributes": {
                     "compareAtPrice": 55,
                     "unit": "kg",
-                    "productType": "general",
+                    "productType": "fashion",
                     "productionDate": null,
                     "expiryDate": null,
                     "weightBased": true,
                     "quantityStep": 0.001,
                     "images": [
-                        "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif"
+                        "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
+                        "http://localhost:8000/storage/catalog/OLDclFnEADIJEI0IRWK42QZcW0DbPx3HZNCiJ2nr.jpg"
                     ],
                     "gallery": [
                         {
                             "url": "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
+                            "type": "image"
+                        },
+                        {
+                            "url": "http://localhost:8000/storage/catalog/OLDclFnEADIJEI0IRWK42QZcW0DbPx3HZNCiJ2nr.jpg",
                             "type": "image"
                         }
                     ],
@@ -1423,7 +852,7 @@
                             "color": "tytytr",
                             "size": "L",
                             "price": 55,
-                            "stock": 0,
+                            "stock": 5544000,
                             "images": [
                                 "http://localhost:8000/storage/catalog/wFCMwRx2yUCdZ00JyNtVRaZNrgvo1KFCVyffWlsd.jpg"
                             ]
@@ -1433,9 +862,29 @@
                             "color": "tytytr",
                             "size": "XL",
                             "price": 55,
-                            "stock": 0,
+                            "stock": 4545000,
                             "images": [
                                 "http://localhost:8000/storage/catalog/wFCMwRx2yUCdZ00JyNtVRaZNrgvo1KFCVyffWlsd.jpg"
+                            ]
+                        },
+                        {
+                            "id": "ghghgh-XXL-1798372740609-a45l",
+                            "color": "ghghgh",
+                            "size": "XXL",
+                            "price": 55,
+                            "stock": 443000,
+                            "images": [
+                                "http://localhost:8000/storage/catalog/GlnsIVyNFjHEHCXx6rXd7DADKABAOlPyufPwpsV0.jpg"
+                            ]
+                        },
+                        {
+                            "id": "ghghgh-3XL-1798372740609-gdbz",
+                            "color": "ghghgh",
+                            "size": "3XL",
+                            "price": 55,
+                            "stock": 542000,
+                            "images": [
+                                "http://localhost:8000/storage/catalog/GlnsIVyNFjHEHCXx6rXd7DADKABAOlPyufPwpsV0.jpg"
                             ]
                         }
                     ],
@@ -1456,16 +905,18 @@
                 "seo_title": "l;;l",
                 "seo_description": null,
                 "category": {
-                    "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-                    "name": "hgjhj (Copy)",
-                    "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770"
+                    "_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
+                    "name": "Abayas & Long Dresses",
+                    "parent_id": "f84ce406-55a1-4b2c-9279-b1976a85520f"
                 },
                 "brand": {
-                    "_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
-                    "name": "PRAN"
+                    "_id": "c393417c-a925-4b67-a960-0f63cd536931",
+                    "name": "SKF"
                 },
                 "assigned_employee": null
-            },
+            }
+        ],
+        "7f99e1be-0714-4580-80a5-36c841c35525": [
             {
                 "id": 27,
                 "_id": "a0993fc8-295c-48ea-b37f-630d99383b71",
@@ -1853,7 +1304,7 @@
                 "image_url": null,
                 "description": "Adhesive metal sticker\nStrong glue: it is not easy to remove\nThickness:0.05-0.07MM, easy and strong to stick and good look\nApp log best for moblile macbook and IPAD\nMaterial: nickel meta\n#Apple Stikar Logo\n\nAdhesive metal sticker\nStrong glue: it is not easy to remove\nThickness:0.05-0.07MM, easy and strong to stick and good look\nApp log best for moblile macbook and IPAD\nMaterial: nickel meta\n#Apple Stikar Logo",
                 "price": "1643.50",
-                "stock": 50,
+                "stock": 49,
                 "category_id": null,
                 "brand_id": null,
                 "assigned_employee_id": null,

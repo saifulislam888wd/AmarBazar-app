@@ -26,6 +26,8 @@ import { isValidProductId } from '../../../utils/productId';
 import { getProductDiscountPercentage } from '../../../utils/productPricing';
 import { couponAPI } from '../../../services/apiService';
 
+const PRODUCT_CARD_BACKGROUND = new URL('../../../../../shared/assets/Logos/1150669773579293614.jpg', import.meta.url).href;
+
 const getVariantStock = (variant, weightBased = false) => {
   const stock = Number(variant?.stock);
   return Number.isFinite(stock) ? Math.max(0, weightBased ? stock / 1000 : Math.floor(stock)) : 0;
@@ -371,8 +373,6 @@ const ProductCard = React.memo(({
       : '0 1px 0 rgba(154, 52, 18, 0.20), 1.5px 4px 8px rgba(15, 23, 42, 0.24)',
   };
 
-  const bottomHalfMask = 'linear-gradient(to bottom, transparent 0%, transparent 40%, rgba(0,0,0,0.45) 56%, #000 74%, #000 100%)';
-
   const getBottomShellStyle = () => {
     const idleShadow = qty > 0
       ? '0 5px 0 rgba(194, 65, 12, 0.22), 3px 16px 22px rgba(15, 23, 42, 0.28), 0 20px 36px -8px rgba(234, 88, 12, 0.38)'
@@ -383,12 +383,8 @@ const ProductCard = React.memo(({
       : '0 8px 0 rgba(148, 163, 184, 0.30), 6px 24px 34px rgba(15, 23, 42, 0.36), 0 28px 46px -8px rgba(15, 23, 42, 0.30)';
 
     return {
-      background: qty > 0
-        ? 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,247,237,0.52) 52%, rgba(255,247,237,0.98) 100%)'
-        : 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 52%, rgba(255,255,255,0.99) 100%)',
+      background: 'transparent',
       boxShadow: isHovered ? hoverShadow : idleShadow,
-      WebkitMaskImage: bottomHalfMask,
-      maskImage: bottomHalfMask,
     };
   };
 
@@ -522,7 +518,7 @@ const ProductCard = React.memo(({
 
         <p className="text-orange-600 font-extrabold text-sm flex items-center gap-2 flex-wrap">
           <span style={raisedPrice3D}>
-            {hasVariantPrices ? 'From ' : ''}৳ {formatProductPrice(cardPrice)}{weightBased ? ' / kg' : ''}
+            {hasVariantPrices ? '' : ''}৳ {formatProductPrice(cardPrice)}{weightBased ? ' kg' : ''}
           </span>
           {!hasVariantPrices && discountPercentage > 0 && marketPrice > 0 && (
             <span className="text-xs font-semibold text-slate-400 line-through">
@@ -537,9 +533,11 @@ const ProductCard = React.memo(({
               }}
               className="rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-bold text-white"
             >
-              {discountPercentage}% OFF
+
+              -{discountPercentage}%
             </span>
           )}
+          
         </p>
       </div>
     </>
@@ -553,8 +551,13 @@ const ProductCard = React.memo(({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`product-card-surface group relative rounded-2xl bg-transparent
+      className={`product-card-surface group relative overflow-hidden rounded-2xl bg-transparent
         ${viewMode === 'list' ? 'flex flex-row items-center gap-4 p-2.5 sm:p-3' : 'flex flex-col justify-between p-2.5'}`}
+      style={{
+        backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,.42) 0%, rgba(255,255,255,.24) 42%, transparent 60%), url("${PRODUCT_CARD_BACKGROUND}")`,
+        backgroundPosition: 'center',
+        backgroundSize: '100% 100%, cover',
+      }}
     >
       <div aria-hidden="true" style={getBottomShellStyle()} className="pointer-events-none absolute inset-0 z-0 rounded-2xl transition-all duration-300" />
       <div aria-hidden="true" style={getBottomBorderStyle()} className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-all duration-300" />

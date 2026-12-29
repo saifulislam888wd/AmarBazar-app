@@ -15,12 +15,13 @@ class StaticCatalogSnapshotService
 
     public function export(): array
     {
-        $categories = Category::query()
+        $categoryList = Category::query()
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get(['_id', 'name', 'description', 'icon', 'background_image', 'parent_id', 'sort_order', 'is_active'])
             ->toArray();
+        $categories = $this->buildNestedCategories($categoryList);
 
         $products = Product::query()
             ->where('is_active', true)
@@ -42,14 +43,17 @@ class StaticCatalogSnapshotService
 
         $snapshot = [
             'exportedAt' => now()->toIso8601String(),
-            'categories' => $categories,
+            'categoryCount' => count($categoryList),
             'products' => $productRows,
             'productsByCategory' => $productsByCategory,
         ];
 
         $directory = public_path('catalog-snapshots');
         File::ensureDirectoryExists($directory);
-        $this->writeJsonAtomically($directory.'/categories.json', ['exportedAt' => $snapshot['exportedAt'], 'categories' => $categories]);
+        $this->writeJsonAtomically($directory.'/categories.json', [
+            'exportedAt' => $snapshot['exportedAt'],
+            'categories' => $this->buildNameOnlyNestedCategories($categories),
+        ]);
         $this->writeJsonAtomically($directory.'/products.json', $snapshot);
 
         $gifts = GiftOffer::query()
@@ -91,6 +95,78 @@ class StaticCatalogSnapshotService
         return $snapshot;
     }
 
+    private function buildNestedCategories(array $categoryList): array
+    {
+        $nodes = [];
+        $childrenByParent = [];
+
+        foreach ($categoryList as $category) {
+            $id = (string) ($category['_id'] ?? '');
+            if ($id === '') {
+                continue;
+            }
+
+            $nodes[$id] = array_merge($category, ['children' => []]);
+            $parentId = $category['parent_id'] === null
+                ? null
+                : (string) $category['parent_id'];
+            $childrenByParent[$parentId ?? 'root'][] = $id;
+        }
+
+        $build = function (string $id, array &$visited) use (&$build, &$nodes, &$childrenByParent): ?array {
+            if (isset($visited[$id])) {
+                return null;
+            }
+
+            $visited[$id] = true;
+            foreach ($childrenByParent[$id] ?? [] as $childId) {
+                $child = $build($childId, $visited);
+                if ($child !== null) {
+                    $nodes[$id]['children'][] = $child;
+                }
+            }
+            unset($visited[$id]);
+
+            return $nodes[$id];
+        };
+
+        $nested = [];
+        $visited = [];
+        foreach ($childrenByParent['root'] ?? [] as $rootId) {
+            $root = $build($rootId, $visited);
+            if ($root !== null) {
+                $nested[] = $root;
+            }
+        }
+
+        foreach ($nodes as $id => $node) {
+            $parentId = $node['parent_id'] === null ? null : (string) $node['parent_id'];
+            if ($parentId === null) {
+                continue;
+            }
+            if ($parentId !== null && isset($nodes[$parentId])) {
+                continue;
+            }
+
+            $root = $build($id, $visited);
+            if ($root !== null) {
+                $nested[] = $root;
+            }
+        }
+
+        return $nested;
+    }
+
+    private function buildNameOnlyNestedCategories(array $categories): array
+    {
+        return array_map(function (array $category): array {
+            $node = ['name' => (string) ($category['name'] ?? '')];
+            $children = $category['children'] ?? [];
+            $node['children'] = $this->buildNameOnlyNestedCategories($children);
+            return $node;
+        }, $categories);
+    }
+
     private function writeJsonAtomically(string $path, array $payload): void
     {
         $temporaryPath = $path.'.tmp';
@@ -101,6 +177,10 @@ class StaticCatalogSnapshotService
         }
 
         File::put($temporaryPath, $json);
+        if (File::exists($path) && ! @unlink($path)) {
+            File::delete($temporaryPath);
+            throw new \RuntimeException('Catalog snapshot JSON could not be replaced.');
+        }
         if (! @rename($temporaryPath, $path)) {
             File::delete($temporaryPath);
             throw new \RuntimeException('Catalog snapshot JSON could not be published.');
