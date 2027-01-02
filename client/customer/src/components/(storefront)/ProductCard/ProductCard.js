@@ -28,6 +28,21 @@ import { couponAPI } from '../../../services/apiService';
 
 const PRODUCT_CARD_BACKGROUND = new URL('../../../../../shared/assets/Logos/1150669773579293614.jpg', import.meta.url).href;
 
+const getCardImageUrl = (media) => {
+  if (media?.thumbnailUrl) return media.thumbnailUrl;
+  if (!media?.url) return '';
+
+  try {
+    const imageUrl = new URL(media.url, window.location.href);
+    const match = imageUrl.pathname.match(/^(.*\/storage\/catalog\/)([^/]+)\.(?:png|jpe?g)$/i);
+    if (!match) return media.url;
+    imageUrl.pathname = `${match[1]}thumbnails/${match[2]}.webp`;
+    return imageUrl.toString();
+  } catch {
+    return media.url;
+  }
+};
+
 const getVariantStock = (variant, weightBased = false) => {
   const stock = Number(variant?.stock);
   return Number.isFinite(stock) ? Math.max(0, weightBased ? stock / 1000 : Math.floor(stock)) : 0;
@@ -466,10 +481,18 @@ const ProductCard = React.memo(({
           />
         ) : activeMedia?.url ? (
           <img
-            src={activeMedia.url}
+            src={getCardImageUrl(activeMedia)}
+            data-original-src={activeMedia.url}
             alt={prod.name}
             loading="lazy"
             decoding="async"
+            onError={(event) => {
+              const originalUrl = event.currentTarget.dataset.originalSrc;
+              if (originalUrl && !event.currentTarget.dataset.fallbackAttempted) {
+                event.currentTarget.dataset.fallbackAttempted = 'true';
+                event.currentTarget.src = originalUrl;
+              }
+            }}
             className="relative z-10 block h-full w-full object-contain object-left-bottom transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
@@ -552,13 +575,22 @@ const ProductCard = React.memo(({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`product-card-surface group relative overflow-hidden rounded-2xl bg-transparent
-        ${viewMode === 'list' ? 'flex flex-row items-center gap-4 p-2.5 sm:p-3' : 'flex flex-col justify-between p-2.5'}`}
+        ${viewMode === 'list' ? 'flex flex-row items-center gap-4 p-0' : 'flex flex-col justify-between p-0'}`}
       style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,.42) 0%, rgba(255,255,255,.24) 42%, transparent 60%), url("${PRODUCT_CARD_BACKGROUND}")`,
-        backgroundPosition: 'center',
-        backgroundSize: '100% 100%, cover',
+        backgroundColor: 'transparent',
       }}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 rounded-2xl"
+        style={{
+          opacity: 0.1,
+          backgroundImage: `url("${PRODUCT_CARD_BACKGROUND}")`,
+          backgroundPosition: 'center',
+          backgroundSize: '100% 100%',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
       <div aria-hidden="true" style={getBottomShellStyle()} className="pointer-events-none absolute inset-0 z-0 rounded-2xl transition-all duration-300" />
       <div aria-hidden="true" style={getBottomBorderStyle()} className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-all duration-300" />
 

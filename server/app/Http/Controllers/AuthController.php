@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Socialite;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -134,6 +135,20 @@ class AuthController extends Controller
         return 'office-control-password-reset:'.$userId;
     }
 
+    private function profilePhotoUrl(User $user): ?string
+    {
+        return $user->profile_photo_path
+            ? url('/api/storage/'.$user->profile_photo_path)
+            : null;
+    }
+
+    private function customerUserPayload(User $user): array
+    {
+        return array_merge($user->toArray(), [
+            'profilePic' => $this->profilePhotoUrl($user),
+        ]);
+    }
+
     public function profile(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -143,6 +158,34 @@ class AuthController extends Controller
             'email' => $user->email,
             'phone' => $user->phone,
             'shippingAddress' => $user->shipping_address,
+            'profilePic' => $this->profilePhotoUrl($user),
+        ]);
+    }
+
+    public function updateProfilePhoto(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpeg,png,webp', 'max:5120'],
+        ]);
+
+        $user = $request->user();
+        $path = $validated['photo']->store('customer-profiles', 'public');
+
+        if ($path === false) {
+            throw new \RuntimeException('Could not store the uploaded profile photo.');
+        }
+
+        $previousPath = $user->profile_photo_path;
+        $user->profile_photo_path = $path;
+        $user->save();
+
+        if ($previousPath && $previousPath !== $path) {
+            Storage::disk('public')->delete($previousPath);
+        }
+
+        return response()->json([
+            'message' => 'Profile photo updated.',
+            'profilePic' => $this->profilePhotoUrl($user),
         ]);
     }
 
@@ -194,7 +237,7 @@ class AuthController extends Controller
             'message' => 'Registration successful',
             'access_token' => $token,
             'token_type' => 'Bearer',
-            'user' => $user,
+            'user' => $this->customerUserPayload($user),
         ], 201);
     }
 
@@ -228,7 +271,7 @@ class AuthController extends Controller
             'message' => 'Login successful',
             'access_token' => $token,
             'token_type' => 'Bearer',
-            'user' => $user,
+            'user' => $this->customerUserPayload($user),
         ]);
     }
 
@@ -299,7 +342,7 @@ class AuthController extends Controller
             'message' => 'Google sign-in successful',
             'access_token' => $token,
             'token_type' => 'Bearer',
-            'user' => $user,
+            'user' => $this->customerUserPayload($user),
         ]);
     }
 

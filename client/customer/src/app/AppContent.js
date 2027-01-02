@@ -11,7 +11,7 @@ import ProductDetails from './catalog/ProductDetails';
 import Login from '../components/(storefront)/(auth)/login/login';
 import Register from '../components/(storefront)/(auth)/register/register';
 import ForgotPassword from '../components/(storefront)/(auth)/forgot-pass/forgot-password';
-import Profile from '../components/(storefront)/info/Profile';
+import CustomerProfile from '../../../shared/ui/components/(storefront)/CustomerProfile/CustomerProfile';
 import CustomerOrders from './Customer/CustomerOrders';
 import CustomerDashboard from './Customer/CustomerDashboard';
 import GiftOffers, { GiftOfferDetailsPage } from '../components/(storefront)/AllProductsSee/GiftOffers';
@@ -319,6 +319,9 @@ const AppContent = () => {
 
           const snapshotProducts = snapshotResponse.data.products || [];
           const snapshotGroups = snapshotResponse.data.productsByCategory || {};
+          if (snapshotProducts.length === 0) {
+            throw new Error('Product snapshot is empty; falling back to the catalog API.');
+          }
 
           snapshotProductsRef.current = snapshotProducts;
           snapshotLoadedRef.current = true;
@@ -704,7 +707,7 @@ const AppContent = () => {
   return (
     <>
       <MasterLayout activeTab={activeTab} setActiveTab={navigateTo} breadcrumbItems={breadcrumbItems} wishlistCount={wishlistItems.length} onOpenAuth={openAuthModal} categories={categories.length > 0 ? categories : nestedCategories} handleBack={handleBack} productFilters={productFilters} setProductFilters={setProductFilters} brands={availableBrands} maxProductPrice={maxProductPrice}>
-        {activeTab === 'customer-dashboard' ? <CustomerDashboard wishlistItems={wishlistItems} toggleWishlist={toggleWishlist} navigateTo={navigateTo} /> : activeTab === 'profile' ? <Profile /> : activeTab === 'track-order' && user?.role === 'customer' ? <CustomerOrders /> : activeTab === 'offers' ? <GiftOffers onOpenGift={openGiftDetails} /> : <HomeLandingPage
+        {activeTab === 'customer-dashboard' ? <CustomerDashboard wishlistItems={wishlistItems} toggleWishlist={toggleWishlist} navigateTo={navigateTo} /> : activeTab === 'profile' ? <CustomerProfile wishlistItems={wishlistItems} toggleWishlist={toggleWishlist} navigateTo={navigateTo} /> : activeTab === 'track-order' && user?.role === 'customer' ? <CustomerOrders /> : activeTab === 'offers' ? <GiftOffers onOpenGift={openGiftDetails} /> : <HomeLandingPage
           activeTab={activeTab}
           navigateTo={navigateTo}
           history={history}

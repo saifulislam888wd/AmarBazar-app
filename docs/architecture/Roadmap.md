@@ -1,7 +1,14 @@
 
-cd client
-npm run dev
+On Windows, start all frontend dev servers by double-clicking `start-dev.bat` in the project root.
+Vite hot reload updates the browser when frontend files change.
 
+Start the Laravel backend by double-clicking `start-server.bat` in the project root.
+It runs pending migrations first, then serves the API at `http://127.0.0.1:8000`.
+
+
+.\start-dev.bat
+
+.\start-server.bat
 
 cd server
 php artisan migrate
@@ -206,7 +213,19 @@ client/
 └── package.json
 
 
-
+│   ├── routes/
+│   │   ├── protected/
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   ├── AdminRoute.jsx
+│   │   │   ├── SellerRoute.jsx
+│   │   │   └── EmployeeRoute.jsx
+│   │   ├── customer.routes.jsx
+│   │   ├── seller.routes.jsx
+│   │   ├── employee.routes.jsx
+│   │   ├── admin.routes.jsx
+│   │   └── AppRoutes.jsx
+├── index.html
+└── package.json
 
 
 
@@ -341,6 +360,23 @@ backend/
 │   └── Unit/
 │       └── Services/
 ├── public/
+├── .env.example
+├── artisan
+└── composer.json
+
+
+
+
+
+storage
+├── tests
+│   ├── Feature
+│   │   ├── Auth
+│   │   ├── Order
+│   │   └── Payment
+│   └── Unit
+│       └── Services
+├── public
 ├── .env.example
 ├── artisan
 └── composer.json

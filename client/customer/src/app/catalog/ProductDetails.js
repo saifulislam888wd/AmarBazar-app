@@ -36,6 +36,7 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
   const [savingReplyId, setSavingReplyId] = useState('');
   const [selectedImage, setSelectedImage] = useState(0);
   const [show3DView, setShow3DView] = useState(false);
+  const [is3DSectionExpanded, setIs3DSectionExpanded] = useState(false);
   const [isPackageModalOpen, setIsPackageModalOpen] = useState(false);
   const [packageQuantities, setPackageQuantities] = useState({});
   const [selectedPackageColor, setSelectedPackageColor] = useState('');
@@ -416,9 +417,9 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
 
       <section className="grid gap-12 lg:grid-cols-2 mb-12">
         {/* Main Swiper & Thumbnail Swiper Section */}
-        <div>
+        <div className={show3DView && is3DSectionExpanded ? 'lg:col-span-2' : ''}>
           {/* Main Cube Slider */}
-          <div className="relative h-96 w-full overflow-hidden rounded-2xl border border-white/70 bg-white/35 shadow-inner shadow-white/40 backdrop-blur-xl">
+          <div className={`relative w-full overflow-hidden rounded-2xl border border-white/70 bg-white/35 shadow-inner shadow-white/40 backdrop-blur-xl ${show3DView && is3DSectionExpanded ? 'aspect-square' : 'h-96'}`}>
             {show3DView ? (
               <Product3DView
                 embedded
@@ -435,7 +436,12 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
                 images={images
                   .filter((item) => item.type === 'image' && item.url)
                   .map((item) => item.url)}
-                onClose={() => setShow3DView(false)}
+                isExpanded={is3DSectionExpanded}
+                onExpand={() => setIs3DSectionExpanded((current) => !current)}
+                onClose={() => {
+                  setShow3DView(false);
+                  setIs3DSectionExpanded(false);
+                }}
               />
             ) : (
               <EffectCubeSlider
@@ -469,7 +475,10 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
             )}
             <button
               type="button"
-              onClick={() => setShow3DView((current) => !current)}
+              onClick={() => {
+                setShow3DView((current) => !current);
+                setIs3DSectionExpanded(false);
+              }}
               className="absolute right-3 top-3 z-[70] flex items-center gap-1.5 rounded-full border border-orange-300 bg-orange-500 px-3 py-1.5 text-xs font-black tracking-wide text-white shadow-lg shadow-orange-950/20 transition hover:bg-orange-600"
               aria-label={show3DView ? 'Close 3D view' : 'Open 3D view'}
             >
@@ -479,7 +488,7 @@ const ProductDetails = ({ product: propProduct, productId, initialReviewId = '',
           </div>
 
           {/* Thumbnail Swiper Slider */}
-          {images.length > 1 && (
+          {images.length > 1 && !(show3DView && is3DSectionExpanded) && (
             <div className="mt-3 w-full">
               <SwistThumbnails 
                 images={images} 

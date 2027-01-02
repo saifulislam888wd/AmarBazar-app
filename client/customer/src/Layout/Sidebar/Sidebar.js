@@ -1,7 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronsDown, ChevronsUp, Filter, RotateCcw, Tags } from 'lucide-react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { FreeMode, Mousewheel } from 'swiper/modules';
 import { buildCategoryTree, nestedCategories } from '../../data/categories';
 import CategoryItem from '../../components/(storefront)/categories/CategoryItem';
+import 'swiper/css';
+import 'swiper/css/free-mode';
 
 const emptyOpenStates = () => ({ 1: {}, 2: {}, 3: {} });
 
@@ -19,7 +23,7 @@ export default function Sidebar({
   const [isHovered, setIsHovered] = useState(false);
   const [sidebarView, setSidebarView] = useState('categories');
   const [openStates, setOpenStates] = useState(emptyOpenStates);
-  const [contentProgress, setContentProgress] = useState(0);
+  const swiperRef = useRef(null);
   const isExpanded = isPinned || isHovered;
 
   const categoryTree = useMemo(() => {
@@ -42,6 +46,7 @@ export default function Sidebar({
   const expandableCategories = useMemo(() => categoryTree.filter((category) => category.children?.length), [categoryTree]);
   const areAllCategoriesOpen = expandableCategories.length > 0 &&
     expandableCategories.every((category) => openStates[1]?.[category.id || category._id]);
+
   useEffect(() => {
     if (!setHeaderAction) return undefined;
     if (sidebarView !== 'categories' || expandableCategories.length === 0) {
@@ -70,20 +75,47 @@ export default function Sidebar({
     return () => setHeaderAction(null);
   }, [areAllCategoriesOpen, expandableCategories, setHeaderAction, sidebarView]);
 
+  useEffect(() => {
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+
+    const updateSwiper = () => {
+      swiper.update();
+      swiper.updateSlides();
+      swiper.updateSize();
+    };
+
+    const frame = requestAnimationFrame(updateSwiper);
+    const timer = setTimeout(updateSwiper, 250);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [openStates, categoryTree, sidebarView, isExpanded]);
+
+  const renderCategoryItem = (category) => (
+    <CategoryItem
+      key={category.id || category._id}
+      item={category}
+      level={1}
+      isExpanded={isExpanded}
+      setIsPinned={setIsPinned}
+      activeTab={activeTab}
+      setActiveTab={setActiveTab}
+      openStates={openStates}
+      toggleState={toggleState}
+      isTabActive={(prefix, id) => activeTab === `${prefix}-${id}` || activeTab.endsWith(`-${id}`)}
+    />
+  );
+
   return (
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className="relative flex h-full flex-col text-gray-300 select-none"
     >
-      <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-20 w-[3px] bg-slate-600/70" aria-hidden="true">
-        <div className="w-full bg-orange-400 transition-[height] duration-150" style={{ height: `${contentProgress * 100}%` }} />
-      </div>
-      <div className="overflow-y-auto overflow-x-hidden flex-1 scrollbar-thin scrollbar-thumb-slate-700" onScroll={(event) => {
-        const scroller = event.currentTarget;
-        const scrollableHeight = scroller.scrollHeight - scroller.clientHeight;
-        setContentProgress(scrollableHeight > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / scrollableHeight)) : 0);
-      }}>
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-slate-700">
         <div className="px-1">
           {isExpanded && (
             <nav className="space-y-1 border-t border-slate-700/50 px-2 pb-2 pt-1.5" aria-label="Customer menu">
@@ -92,23 +124,35 @@ export default function Sidebar({
                 { id: 'wishlist', label: 'পছন্দের তালিকা' },
                 { id: 'offers', label: 'গিফট অফার' },
               ].map((item) => (
-                <button key={item.id} type="button" onClick={() => setActiveTab(item.id)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${activeTab === item.id ? 'bg-orange-500/20 text-white' : 'text-slate-200 hover:bg-slate-800/60 hover:text-white'}`}>
-                  <span className="h-2 w-2 shrink-0 rounded-full border border-slate-500 bg-slate-700" aria-hidden="true" />{item.label}
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${
+                    activeTab === item.id ? 'bg-orange-500/20 text-white' : 'text-slate-200 hover:bg-slate-800/60 hover:text-white'
+                  }`}
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full border border-slate-500 bg-slate-700" aria-hidden="true" />
+                  {item.label}
                 </button>
               ))}
             </nav>
           )}
         </div>
 
-        <section className="mt-2 border-t border-slate-800/60 px-1 pt-2">
+        <section className="mt-2 flex min-h-0 flex-1 flex-col border-t border-slate-800/60 px-1 pt-2 pb-6">
           {isExpanded && (
             <div className="mb-2 flex items-center justify-between px-3">
               <p className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">
                 {sidebarView === 'filters' ? 'Filters' : 'Categories'}
               </p>
               <div className="flex gap-1">
-
-                <button type="button" onClick={() => setSidebarView(sidebarView === 'filters' ? 'categories' : 'filters')} className="rounded-lg bg-slate-800 p-1.5 text-slate-200" aria-label={sidebarView === 'filters' ? 'Show categories' : 'Show filters'}>
+                <button
+                  type="button"
+                  onClick={() => setSidebarView(sidebarView === 'filters' ? 'categories' : 'filters')}
+                  className="rounded-lg bg-slate-800 p-1.5 text-slate-200"
+                  aria-label={sidebarView === 'filters' ? 'Show categories' : 'Show filters'}
+                >
                   {sidebarView === 'filters' ? <Tags size={15} /> : <Filter size={15} />}
                 </button>
               </div>
@@ -126,20 +170,33 @@ export default function Sidebar({
               </div>
             )
           ) : (
-            categoryTree.map((category) => (
-              <CategoryItem
-                key={category.id || category._id}
-                item={category}
-                level={1}
-                isExpanded={isExpanded}
-                setIsPinned={setIsPinned}
-                activeTab={activeTab}
-                setActiveTab={setActiveTab}
-                openStates={openStates}
-                toggleState={toggleState}
-                isTabActive={(prefix, id) => activeTab === `${prefix}-${id}` || activeTab.endsWith(`-${id}`)}
-              />
-            ))
+            categoryTree.length > 8 ? (
+              <Swiper
+                onSwiper={(instance) => {
+                  swiperRef.current = instance;
+                }}
+                direction="vertical"
+                modules={[FreeMode, Mousewheel]}
+                freeMode={{ enabled: true, sticky: false, momentumRatio: 0.6 }}
+                mousewheel={{ forceToAxis: true, releaseOnEdges: true }}
+                slidesPerView="auto"
+                spaceBetween={2}
+                observer
+                observeParents
+                resizeObserver
+                className="w-full px-1 [&_.swiper-wrapper]:pb-12"
+              >
+                {categoryTree.map((category) => (
+                  <SwiperSlide key={category.id || category._id} className="!h-auto">
+                    {renderCategoryItem(category)}
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="pb-12">
+                {categoryTree.map(renderCategoryItem)}
+              </div>
+            )
           )}
         </section>
       </div>

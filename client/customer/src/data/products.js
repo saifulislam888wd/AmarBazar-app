@@ -1,15 +1,10 @@
 export const PRODUCT_SNAPSHOT_STORAGE_KEY = 'amarBazarProductSnapshot';
-export const PRODUCT_SNAPSHOT_TTL = 10 * 60 * 1000;
 
 export const readCachedProductSnapshot = (key = 'home') => {
   if (typeof window === 'undefined') return [];
   try {
     const entry = JSON.parse(localStorage.getItem(`${PRODUCT_SNAPSHOT_STORAGE_KEY}:${key}`));
-    if (
-      entry
-      && Array.isArray(entry.products)
-      && Date.now() - entry.savedAt <= PRODUCT_SNAPSHOT_TTL
-    ) {
+    if (entry && Array.isArray(entry.products)) {
       return entry.products;
     }
   } catch (error) {

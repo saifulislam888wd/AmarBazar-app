@@ -2,6 +2,7 @@
 
 
 import axios from 'axios';
+import { optimizeUploadImage } from '../../../shared/utils/optimizeUploadImage.js';
 
 // à¦¬à§à¦¯à¦¾à¦•à¦à¦¨à§à¦¡ à¦à¦ªà¦¿à¦†à¦‡-à¦à¦° à¦¬à§‡à¦¸ à¦‡à¦‰à¦†à¦°à¦à¦² à¦•à¦¨à¦«à¦¿à¦—à¦¾à¦°à§‡à¦¶à¦¨
 const API_BASE_URL = import.meta.env.NEXT_PUBLIC_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
@@ -766,18 +767,20 @@ export const notificationAPI = {
 
 // à¦«à¦¾à¦‡à¦² à¦†à¦ªà¦²à§‹à¦¡ à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸ (à¦•à¦¾à¦¸à§à¦Ÿà¦® à¦®à¦¾à¦²à§à¦Ÿà¦¿à¦ªà¦¾à¦°à§à¦Ÿ à¦¹à§‡à¦¡à¦¾à¦° à¦¸à¦¹)
 export const uploadAPI = {
-  uploadImage: (imageFile) => {
+  uploadImage: async (imageFile) => {
+    const optimizedImage = await optimizeUploadImage(imageFile);
     const formData = new FormData();
-    formData.append('image', imageFile);
+    formData.append('image', optimizedImage);
     return managementApi.post(`/${managementApiPrefix}/admin/uploads`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
   },
-  uploadProductMedia: (file) => {
+  uploadProductMedia: async (file) => {
+    const optimizedFile = await optimizeUploadImage(file);
     const formData = new FormData();
-    formData.append('media', file);
+    formData.append('media', optimizedFile);
     return managementApi.post(`/${managementApiPrefix}/admin/uploads/product-media`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });

@@ -2,6 +2,7 @@
 
 
 import axios from 'axios';
+import { optimizeUploadImage } from '../../../shared/utils/optimizeUploadImage.js';
 
 // à¦¬à§à¦¯à¦¾à¦•à¦à¦¨à§à¦¡ à¦à¦ªà¦¿à¦†à¦‡-à¦à¦° à¦¬à§‡à¦¸ à¦‡à¦‰à¦†à¦°à¦à¦² à¦•à¦¨à¦«à¦¿à¦—à¦¾à¦°à§‡à¦¶à¦¨
 const API_BASE_URL = import.meta.env.NEXT_PUBLIC_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
@@ -280,6 +281,14 @@ export const authAPI = {
   requestPasswordReset: (email) => api.post('/auth/forgot-password', { email }),
   resetPassword: (resetData) => api.post('/auth/reset-password', resetData),
   getProfile: () => api.get('/customer/profile'),
+  uploadProfilePhoto: async (imageFile) => {
+    const optimizedImage = await optimizeUploadImage(imageFile);
+    const formData = new FormData();
+    formData.append('photo', optimizedImage);
+    return api.post('/customer/profile/photo', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  },
   updateProfile: (profileData) => api.patch('/auth/profile', profileData),
   updateShippingAddress: (shippingAddress) => api.patch('/customer/profile/shipping-address', shippingAddress),
 };
@@ -462,13 +471,23 @@ export const productAPI = {
     }
 
     productAPI._staticSnapshotRequest = (async () => {
-    const response = await fetch(`${catalogSnapshotBaseUrl}/catalog-snapshots/products.json`, { headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error(`Static product snapshot returned ${response.status}`);
-    const payload = await response.json();
+    let response;
+    let payload;
+    try {
+      response = await catalogApi.get('/catalog/products-snapshot.json', { signal });
+      payload = response.data?.data || {};
+    } catch (apiError) {
+      const staticResponse = await fetch(`${catalogSnapshotBaseUrl}/catalog-snapshots/products.json`, {
+        headers: { Accept: 'application/json' },
+        signal,
+      });
+      if (!staticResponse.ok) throw apiError;
+      payload = await staticResponse.json();
+    }
       const result = {
       ...response,
       data: {
-        ...response.data,
+        ...response?.data,
         products: (payload.products || []).map(normalizeProduct),
         categories: (payload.categories || []).map(normalizeCategory),
         productsByCategory: Object.fromEntries(
@@ -820,18 +839,20 @@ export const notificationAPI = {
 
 // à¦«à¦¾à¦‡à¦² à¦†à¦ªà¦²à§‹à¦¡ à¦¸à¦¾à¦°à§à¦­à¦¿à¦¸ (à¦•à¦¾à¦¸à§à¦Ÿà¦® à¦®à¦¾à¦²à§à¦Ÿà¦¿à¦ªà¦¾à¦°à§à¦Ÿ à¦¹à§‡à¦¡à¦¾à¦° à¦¸à¦¹)
 export const uploadAPI = {
-  uploadImage: (imageFile) => {
+  uploadImage: async (imageFile) => {
+    const optimizedImage = await optimizeUploadImage(imageFile);
     const formData = new FormData();
-    formData.append('image', imageFile);
+    formData.append('image', optimizedImage);
     return managementApi.post(`/${managementApiPrefix}/admin/uploads`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
   },
-  uploadProductMedia: (file) => {
+  uploadProductMedia: async (file) => {
+    const optimizedFile = await optimizeUploadImage(file);
     const formData = new FormData();
-    formData.append('media', file);
+    formData.append('media', optimizedFile);
     return managementApi.post(`/${managementApiPrefix}/admin/uploads/product-media`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });

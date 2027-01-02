@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { Swiper } from 'swiper/react';
-import { FreeMode } from 'swiper/modules';
+import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 
 // Reusable Swiper Section with Dynamic Conditional Navigation Arrows
-const SwiperSectionWithArrows = ({ title, icon, action, children, className = "", onTitleClick }) => {
+const SwiperSectionWithArrows = ({ title, icon, action, children, className = "", onTitleClick, autoplay = false, loop = false, speed = 700 }) => {
   const [swiperInstance, setSwiperInstance] = useState(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
@@ -56,8 +56,11 @@ const SwiperSectionWithArrows = ({ title, icon, action, children, className = ""
       )}
 
       <Swiper
-        modules={[FreeMode]}
+        modules={autoplay ? [FreeMode, Autoplay] : [FreeMode]}
         freeMode={true}
+        autoplay={autoplay ? { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true } : false}
+        loop={loop}
+        speed={speed}
         spaceBetween={16}
         slidesPerView="auto"
         onSwiper={(swiper) => {

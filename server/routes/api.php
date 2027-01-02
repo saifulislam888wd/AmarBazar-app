@@ -40,6 +40,7 @@ Route::post('/coupons/validate', [CustomerCouponController::class, 'validate'])-
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/customer/profile', [AuthController::class, 'profile']);
     Route::patch('/customer/profile/shipping-address', [AuthController::class, 'updateShippingAddress']);
+    Route::post('/customer/profile/photo', [AuthController::class, 'updateProfilePhoto']);
 });
 Route::middleware('auth:sanctum')->prefix('customer/orders')->group(function () {
     Route::get('/', [CustomerOrderController::class, 'index']);

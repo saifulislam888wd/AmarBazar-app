@@ -260,6 +260,8 @@ export default function GiftHeroSlider({ categories = [], navigateTo, addToCart,
         <SwiperSectionWithArrows
           title="Popular Categories"
           onTitleClick={() => navigateTo?.('all-categories')}
+          autoplay={categories.length > 1}
+          loop={categories.length > 1}
         >
           {categories.map((category) => {
             const categoryId = category.id || category._id;

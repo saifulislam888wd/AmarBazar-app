@@ -1,7 +1,167 @@
 {
-    "exportedAt": "2026-12-28T07:47:50+00:00",
+    "exportedAt": "2027-01-02T00:28:20+00:00",
     "categoryCount": 60,
     "products": [
+        {
+            "id": 27,
+            "_id": "a0993fc8-295c-48ea-b37f-630d99383b71",
+            "name": "দদklkl",
+            "sku": "KLKL-934347",
+            "image_url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
+            "description": null,
+            "price": "32423.00",
+            "stock": 0,
+            "category_id": "7f99e1be-0714-4580-80a5-36c841c35525",
+            "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
+            "assigned_employee_id": null,
+            "is_active": true,
+            "created_at": "2026-12-18T12:29:52.000000Z",
+            "updated_at": "2027-01-02T00:28:20.000000Z",
+            "discount_percentage": "0.00",
+            "attributes": {
+                "compareAtPrice": 32423,
+                "unit": "piece",
+                "productType": "general",
+                "productionDate": null,
+                "expiryDate": null,
+                "weightBased": false,
+                "quantityStep": 1,
+                "colorVariants": [],
+                "images": [
+                    "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
+                    "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
+                    "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif"
+                ],
+                "gallery": [
+                    {
+                        "url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
+                        "type": "image"
+                    },
+                    {
+                        "url": "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
+                        "type": "image"
+                    },
+                    {
+                        "url": "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif",
+                        "type": "image"
+                    }
+                ],
+                "status": "published",
+                "isFeatured": false,
+                "lowStockAlert": 5,
+                "taxPercentage": 0,
+                "tags": [],
+                "seoTitle": "দদ",
+                "seoDescription": null
+            },
+            "reviews": [
+                {
+                    "_id": "3690c54f-c045-427e-bf4a-8a7a942e9523",
+                    "userId": "1",
+                    "name": "Saiful Islam",
+                    "comment": ";;;চটক",
+                    "createdAt": "2027-01-02T00:27:43+00:00"
+                },
+                {
+                    "_id": "41fc78e6-0c6d-48f2-84a1-2bfe79a409a3",
+                    "userId": "1",
+                    "name": "Saiful Islam",
+                    "comment": ";;;চটক",
+                    "createdAt": "2027-01-02T00:27:56+00:00"
+                },
+                {
+                    "_id": "a18a1add-6e55-4036-adf0-4e980b17db1a",
+                    "userId": "1",
+                    "name": "Saiful Islam",
+                    "comment": "গগগহজ",
+                    "createdAt": "2027-01-02T00:28:16+00:00"
+                },
+                {
+                    "_id": "f0a399e7-38bc-4740-9b1d-fd2bbb42bcdb",
+                    "userId": "1",
+                    "name": "Saiful Islam",
+                    "comment": "গগগহজ",
+                    "createdAt": "2027-01-02T00:28:20+00:00"
+                }
+            ],
+            "status": "published",
+            "is_featured": false,
+            "tax_percentage": "0.00",
+            "low_stock_alert": 5,
+            "tags": [],
+            "seo_title": "দদ",
+            "seo_description": null,
+            "reviews_count": 4,
+            "category": {
+                "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
+                "name": "hgjhj (Copy)",
+                "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770"
+            },
+            "brand": {
+                "_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
+                "name": "PRAN"
+            },
+            "assigned_employee": null
+        },
+        {
+            "id": 25,
+            "_id": "ba7a0b60-6377-425b-98b0-b1e158b9b8db",
+            "name": "/lk;;",
+            "sku": ";l;l",
+            "image_url": "http://localhost:8000/storage/catalog/M7Y3WEEFN0aDJ22z6nvqpPrMNh7vynEOw4dJSia9.webp",
+            "description": null,
+            "price": "0.00",
+            "stock": 0,
+            "category_id": "a69c27fa-362f-49c3-bbc3-583ac628cc34",
+            "brand_id": null,
+            "assigned_employee_id": null,
+            "is_active": true,
+            "created_at": "2026-12-18T11:02:33.000000Z",
+            "updated_at": "2027-01-01T13:16:39.000000Z",
+            "discount_percentage": "0.00",
+            "attributes": {
+                "compareAtPrice": 0,
+                "unit": "piece",
+                "productType": "fashion",
+                "productionDate": null,
+                "expiryDate": null,
+                "weightBased": false,
+                "quantityStep": 1,
+                "colorVariants": [],
+                "images": [
+                    "http://localhost:8000/storage/catalog/M7Y3WEEFN0aDJ22z6nvqpPrMNh7vynEOw4dJSia9.webp"
+                ],
+                "gallery": [
+                    {
+                        "url": "http://localhost:8000/storage/catalog/M7Y3WEEFN0aDJ22z6nvqpPrMNh7vynEOw4dJSia9.webp",
+                        "type": "image"
+                    }
+                ],
+                "status": "published",
+                "isFeatured": false,
+                "lowStockAlert": 5,
+                "taxPercentage": 0,
+                "tags": [],
+                "seoTitle": "/lk;;",
+                "seoDescription": null
+            },
+            "reviews": null,
+            "status": "published",
+            "is_featured": false,
+            "tax_percentage": "0.00",
+            "low_stock_alert": 5,
+            "tags": [],
+            "seo_title": "/lk;;",
+            "seo_description": null,
+            "reviews_count": 0,
+            "category": {
+                "_id": "a69c27fa-362f-49c3-bbc3-583ac628cc34",
+                "name": "T-Shirts",
+                "parent_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6"
+            },
+            "brand": null,
+            "assigned_employee": null
+        },
         {
             "id": 26,
             "_id": "b4f4ce80-6c77-47b2-99a9-388cfda94355",
@@ -10,13 +170,13 @@
             "image_url": "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
             "description": null,
             "price": "55.00",
-            "stock": 11074000,
+            "stock": 11073000,
             "category_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
             "brand_id": "c393417c-a925-4b67-a960-0f63cd536931",
             "assigned_employee_id": null,
             "is_active": true,
             "created_at": "2026-12-18T11:05:43.000000Z",
-            "updated_at": "2026-12-27T12:02:03.000000Z",
+            "updated_at": "2027-01-01T05:55:33.000000Z",
             "discount_percentage": "0.00",
             "attributes": {
                 "compareAtPrice": 55,
@@ -66,7 +226,7 @@
                         "color": "ghghgh",
                         "size": "XXL",
                         "price": 55,
-                        "stock": 443000,
+                        "stock": 442000,
                         "images": [
                             "http://localhost:8000/storage/catalog/GlnsIVyNFjHEHCXx6rXd7DADKABAOlPyufPwpsV0.jpg"
                         ]
@@ -98,6 +258,7 @@
             "tags": [],
             "seo_title": "l;;l",
             "seo_description": null,
+            "reviews_count": 0,
             "category": {
                 "_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
                 "name": "Abayas & Long Dresses",
@@ -106,77 +267,6 @@
             "brand": {
                 "_id": "c393417c-a925-4b67-a960-0f63cd536931",
                 "name": "SKF"
-            },
-            "assigned_employee": null
-        },
-        {
-            "id": 27,
-            "_id": "a0993fc8-295c-48ea-b37f-630d99383b71",
-            "name": "দদklkl",
-            "sku": "KLKL-934347",
-            "image_url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
-            "description": null,
-            "price": "32423.00",
-            "stock": 0,
-            "category_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-            "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
-            "assigned_employee_id": null,
-            "is_active": true,
-            "created_at": "2026-12-18T12:29:52.000000Z",
-            "updated_at": "2026-12-22T14:28:17.000000Z",
-            "discount_percentage": "0.00",
-            "attributes": {
-                "compareAtPrice": 32423,
-                "unit": "piece",
-                "productType": "general",
-                "productionDate": null,
-                "expiryDate": null,
-                "weightBased": false,
-                "quantityStep": 1,
-                "colorVariants": [],
-                "images": [
-                    "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
-                    "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
-                    "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif"
-                ],
-                "gallery": [
-                    {
-                        "url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
-                        "type": "image"
-                    },
-                    {
-                        "url": "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
-                        "type": "image"
-                    },
-                    {
-                        "url": "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif",
-                        "type": "image"
-                    }
-                ],
-                "status": "published",
-                "isFeatured": false,
-                "lowStockAlert": 5,
-                "taxPercentage": 0,
-                "tags": [],
-                "seoTitle": "দদ",
-                "seoDescription": null
-            },
-            "reviews": null,
-            "status": "published",
-            "is_featured": false,
-            "tax_percentage": "0.00",
-            "low_stock_alert": 5,
-            "tags": [],
-            "seo_title": "দদ",
-            "seo_description": null,
-            "category": {
-                "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-                "name": "hgjhj (Copy)",
-                "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770"
-            },
-            "brand": {
-                "_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
-                "name": "PRAN"
             },
             "assigned_employee": null
         },
@@ -213,6 +303,7 @@
             "tags": [],
             "seo_title": "কস",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -250,6 +341,7 @@
             "tags": [],
             "seo_title": "88",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -287,6 +379,7 @@
             "tags": [],
             "seo_title": "হগ;হ;হ",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -324,43 +417,7 @@
             "tags": [],
             "seo_title": ";l;ll",
             "seo_description": null,
-            "category": null,
-            "brand": null,
-            "assigned_employee": null
-        },
-        {
-            "id": 25,
-            "_id": "ba7a0b60-6377-425b-98b0-b1e158b9b8db",
-            "name": "/lk;;",
-            "sku": ";l;l",
-            "image_url": null,
-            "description": null,
-            "price": "0.00",
-            "stock": 0,
-            "category_id": null,
-            "brand_id": null,
-            "assigned_employee_id": null,
-            "is_active": true,
-            "created_at": "2026-12-18T11:02:33.000000Z",
-            "updated_at": "2026-12-18T23:11:41.000000Z",
-            "discount_percentage": "0.00",
-            "attributes": {
-                "status": "published",
-                "isFeatured": false,
-                "lowStockAlert": 0,
-                "taxPercentage": 0,
-                "tags": [],
-                "seoTitle": null,
-                "seoDescription": null
-            },
-            "reviews": null,
-            "status": "published",
-            "is_featured": false,
-            "tax_percentage": "0.00",
-            "low_stock_alert": 5,
-            "tags": [],
-            "seo_title": "/lk;;",
-            "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -408,6 +465,7 @@
             "tags": [],
             "seo_title": "865",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -476,6 +534,7 @@
             "tags": [],
             "seo_title": "uiouou",
             "seo_description": null,
+            "reviews_count": 0,
             "category": {
                 "_id": "1dc6578a-1f8b-41ad-bcb1-dac70cd5bc42",
                 "name": "Fassion & Lifestyle",
@@ -563,6 +622,7 @@
             "tags": [],
             "seo_title": "oop'",
             "seo_description": null,
+            "reviews_count": 0,
             "category": {
                 "_id": "1dc6578a-1f8b-41ad-bcb1-dac70cd5bc42",
                 "name": "Fassion & Lifestyle",
@@ -607,6 +667,7 @@
             "tags": [],
             "seo_title": "hgbg j  y yttuyireogheih ughiug 9uio uh g9ughuighfi  fhdfiuf ghfoif gfdgyi 9giudgiufdufdguifdyugf f9uygfudg",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -644,6 +705,7 @@
             "tags": [],
             "seo_title": "Comforter King Size Winter Comforter 80\" X 86\" ( + - 2\" ) Lightweight & Cozy with Poly Filler [Micro-fiber Padding] Coffee and White Square Print",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -681,6 +743,7 @@
             "tags": [],
             "seo_title": "Apple Logo Decal Iphone Logo Sticker - Showcase Your Apple Pride With This Logo Decal Sticker",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -718,6 +781,7 @@
             "tags": null,
             "seo_title": null,
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -755,6 +819,7 @@
             "tags": [],
             "seo_title": "Let's get you back online!",
             "seo_description": null,
+            "reviews_count": 0,
             "category": null,
             "brand": null,
             "assigned_employee": null
@@ -767,7 +832,7 @@
             "image_url": null,
             "description": null,
             "price": "95.00",
-            "stock": 8,
+            "stock": 7,
             "category_id": "b947f47b-32b8-4851-b575-c4ac3c185770",
             "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
             "assigned_employee_id": null,
@@ -794,6 +859,7 @@
             "tags": null,
             "seo_title": null,
             "seo_description": null,
+            "reviews_count": 0,
             "category": {
                 "_id": "b947f47b-32b8-4851-b575-c4ac3c185770",
                 "name": "hgjhj",
@@ -807,6 +873,170 @@
         }
     ],
     "productsByCategory": {
+        "7f99e1be-0714-4580-80a5-36c841c35525": [
+            {
+                "id": 27,
+                "_id": "a0993fc8-295c-48ea-b37f-630d99383b71",
+                "name": "দদklkl",
+                "sku": "KLKL-934347",
+                "image_url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
+                "description": null,
+                "price": "32423.00",
+                "stock": 0,
+                "category_id": "7f99e1be-0714-4580-80a5-36c841c35525",
+                "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
+                "assigned_employee_id": null,
+                "is_active": true,
+                "created_at": "2026-12-18T12:29:52.000000Z",
+                "updated_at": "2027-01-02T00:28:20.000000Z",
+                "discount_percentage": "0.00",
+                "attributes": {
+                    "compareAtPrice": 32423,
+                    "unit": "piece",
+                    "productType": "general",
+                    "productionDate": null,
+                    "expiryDate": null,
+                    "weightBased": false,
+                    "quantityStep": 1,
+                    "colorVariants": [],
+                    "images": [
+                        "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
+                        "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
+                        "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif"
+                    ],
+                    "gallery": [
+                        {
+                            "url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
+                            "type": "image"
+                        },
+                        {
+                            "url": "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
+                            "type": "image"
+                        },
+                        {
+                            "url": "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif",
+                            "type": "image"
+                        }
+                    ],
+                    "status": "published",
+                    "isFeatured": false,
+                    "lowStockAlert": 5,
+                    "taxPercentage": 0,
+                    "tags": [],
+                    "seoTitle": "দদ",
+                    "seoDescription": null
+                },
+                "reviews": [
+                    {
+                        "_id": "3690c54f-c045-427e-bf4a-8a7a942e9523",
+                        "userId": "1",
+                        "name": "Saiful Islam",
+                        "comment": ";;;চটক",
+                        "createdAt": "2027-01-02T00:27:43+00:00"
+                    },
+                    {
+                        "_id": "41fc78e6-0c6d-48f2-84a1-2bfe79a409a3",
+                        "userId": "1",
+                        "name": "Saiful Islam",
+                        "comment": ";;;চটক",
+                        "createdAt": "2027-01-02T00:27:56+00:00"
+                    },
+                    {
+                        "_id": "a18a1add-6e55-4036-adf0-4e980b17db1a",
+                        "userId": "1",
+                        "name": "Saiful Islam",
+                        "comment": "গগগহজ",
+                        "createdAt": "2027-01-02T00:28:16+00:00"
+                    },
+                    {
+                        "_id": "f0a399e7-38bc-4740-9b1d-fd2bbb42bcdb",
+                        "userId": "1",
+                        "name": "Saiful Islam",
+                        "comment": "গগগহজ",
+                        "createdAt": "2027-01-02T00:28:20+00:00"
+                    }
+                ],
+                "status": "published",
+                "is_featured": false,
+                "tax_percentage": "0.00",
+                "low_stock_alert": 5,
+                "tags": [],
+                "seo_title": "দদ",
+                "seo_description": null,
+                "reviews_count": 4,
+                "category": {
+                    "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
+                    "name": "hgjhj (Copy)",
+                    "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770"
+                },
+                "brand": {
+                    "_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
+                    "name": "PRAN"
+                },
+                "assigned_employee": null
+            }
+        ],
+        "a69c27fa-362f-49c3-bbc3-583ac628cc34": [
+            {
+                "id": 25,
+                "_id": "ba7a0b60-6377-425b-98b0-b1e158b9b8db",
+                "name": "/lk;;",
+                "sku": ";l;l",
+                "image_url": "http://localhost:8000/storage/catalog/M7Y3WEEFN0aDJ22z6nvqpPrMNh7vynEOw4dJSia9.webp",
+                "description": null,
+                "price": "0.00",
+                "stock": 0,
+                "category_id": "a69c27fa-362f-49c3-bbc3-583ac628cc34",
+                "brand_id": null,
+                "assigned_employee_id": null,
+                "is_active": true,
+                "created_at": "2026-12-18T11:02:33.000000Z",
+                "updated_at": "2027-01-01T13:16:39.000000Z",
+                "discount_percentage": "0.00",
+                "attributes": {
+                    "compareAtPrice": 0,
+                    "unit": "piece",
+                    "productType": "fashion",
+                    "productionDate": null,
+                    "expiryDate": null,
+                    "weightBased": false,
+                    "quantityStep": 1,
+                    "colorVariants": [],
+                    "images": [
+                        "http://localhost:8000/storage/catalog/M7Y3WEEFN0aDJ22z6nvqpPrMNh7vynEOw4dJSia9.webp"
+                    ],
+                    "gallery": [
+                        {
+                            "url": "http://localhost:8000/storage/catalog/M7Y3WEEFN0aDJ22z6nvqpPrMNh7vynEOw4dJSia9.webp",
+                            "type": "image"
+                        }
+                    ],
+                    "status": "published",
+                    "isFeatured": false,
+                    "lowStockAlert": 5,
+                    "taxPercentage": 0,
+                    "tags": [],
+                    "seoTitle": "/lk;;",
+                    "seoDescription": null
+                },
+                "reviews": null,
+                "status": "published",
+                "is_featured": false,
+                "tax_percentage": "0.00",
+                "low_stock_alert": 5,
+                "tags": [],
+                "seo_title": "/lk;;",
+                "seo_description": null,
+                "reviews_count": 0,
+                "category": {
+                    "_id": "a69c27fa-362f-49c3-bbc3-583ac628cc34",
+                    "name": "T-Shirts",
+                    "parent_id": "2ecabe42-e4a1-4f57-97e0-74545206b0e6"
+                },
+                "brand": null,
+                "assigned_employee": null
+            }
+        ],
         "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65": [
             {
                 "id": 26,
@@ -816,13 +1046,13 @@
                 "image_url": "http://localhost:8000/storage/catalog/MNRi9C3ZaNl0FPCRQhSbVXZglyUU40t1zVagy92I.avif",
                 "description": null,
                 "price": "55.00",
-                "stock": 11074000,
+                "stock": 11073000,
                 "category_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
                 "brand_id": "c393417c-a925-4b67-a960-0f63cd536931",
                 "assigned_employee_id": null,
                 "is_active": true,
                 "created_at": "2026-12-18T11:05:43.000000Z",
-                "updated_at": "2026-12-27T12:02:03.000000Z",
+                "updated_at": "2027-01-01T05:55:33.000000Z",
                 "discount_percentage": "0.00",
                 "attributes": {
                     "compareAtPrice": 55,
@@ -872,7 +1102,7 @@
                             "color": "ghghgh",
                             "size": "XXL",
                             "price": 55,
-                            "stock": 443000,
+                            "stock": 442000,
                             "images": [
                                 "http://localhost:8000/storage/catalog/GlnsIVyNFjHEHCXx6rXd7DADKABAOlPyufPwpsV0.jpg"
                             ]
@@ -904,6 +1134,7 @@
                 "tags": [],
                 "seo_title": "l;;l",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": {
                     "_id": "74f8f5c7-99f7-4296-b4ac-636bc8fd2e65",
                     "name": "Abayas & Long Dresses",
@@ -912,79 +1143,6 @@
                 "brand": {
                     "_id": "c393417c-a925-4b67-a960-0f63cd536931",
                     "name": "SKF"
-                },
-                "assigned_employee": null
-            }
-        ],
-        "7f99e1be-0714-4580-80a5-36c841c35525": [
-            {
-                "id": 27,
-                "_id": "a0993fc8-295c-48ea-b37f-630d99383b71",
-                "name": "দদklkl",
-                "sku": "KLKL-934347",
-                "image_url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
-                "description": null,
-                "price": "32423.00",
-                "stock": 0,
-                "category_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-                "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
-                "assigned_employee_id": null,
-                "is_active": true,
-                "created_at": "2026-12-18T12:29:52.000000Z",
-                "updated_at": "2026-12-22T14:28:17.000000Z",
-                "discount_percentage": "0.00",
-                "attributes": {
-                    "compareAtPrice": 32423,
-                    "unit": "piece",
-                    "productType": "general",
-                    "productionDate": null,
-                    "expiryDate": null,
-                    "weightBased": false,
-                    "quantityStep": 1,
-                    "colorVariants": [],
-                    "images": [
-                        "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
-                        "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
-                        "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif"
-                    ],
-                    "gallery": [
-                        {
-                            "url": "http://localhost:8000/storage/catalog/DDIrEowNDWmMdSnQp2XqY7FddAVTd1OhsXkfdxre.webp",
-                            "type": "image"
-                        },
-                        {
-                            "url": "http://localhost:8000/storage/catalog/NAfacaZXpfuUfxcZO6vDvufrf5y5pt638xe2TqPh.jpg",
-                            "type": "image"
-                        },
-                        {
-                            "url": "http://localhost:8000/storage/catalog/iTB9ZVLMtQzvCWmBzhusgnVBbFmDjYg1goPvRPvf.avif",
-                            "type": "image"
-                        }
-                    ],
-                    "status": "published",
-                    "isFeatured": false,
-                    "lowStockAlert": 5,
-                    "taxPercentage": 0,
-                    "tags": [],
-                    "seoTitle": "দদ",
-                    "seoDescription": null
-                },
-                "reviews": null,
-                "status": "published",
-                "is_featured": false,
-                "tax_percentage": "0.00",
-                "low_stock_alert": 5,
-                "tags": [],
-                "seo_title": "দদ",
-                "seo_description": null,
-                "category": {
-                    "_id": "7f99e1be-0714-4580-80a5-36c841c35525",
-                    "name": "hgjhj (Copy)",
-                    "parent_id": "b947f47b-32b8-4851-b575-c4ac3c185770"
-                },
-                "brand": {
-                    "_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
-                    "name": "PRAN"
                 },
                 "assigned_employee": null
             }
@@ -1023,6 +1181,7 @@
                 "tags": [],
                 "seo_title": "কস",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1060,6 +1219,7 @@
                 "tags": [],
                 "seo_title": "88",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1097,6 +1257,7 @@
                 "tags": [],
                 "seo_title": "হগ;হ;হ",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1134,43 +1295,7 @@
                 "tags": [],
                 "seo_title": ";l;ll",
                 "seo_description": null,
-                "category": null,
-                "brand": null,
-                "assigned_employee": null
-            },
-            {
-                "id": 25,
-                "_id": "ba7a0b60-6377-425b-98b0-b1e158b9b8db",
-                "name": "/lk;;",
-                "sku": ";l;l",
-                "image_url": null,
-                "description": null,
-                "price": "0.00",
-                "stock": 0,
-                "category_id": null,
-                "brand_id": null,
-                "assigned_employee_id": null,
-                "is_active": true,
-                "created_at": "2026-12-18T11:02:33.000000Z",
-                "updated_at": "2026-12-18T23:11:41.000000Z",
-                "discount_percentage": "0.00",
-                "attributes": {
-                    "status": "published",
-                    "isFeatured": false,
-                    "lowStockAlert": 0,
-                    "taxPercentage": 0,
-                    "tags": [],
-                    "seoTitle": null,
-                    "seoDescription": null
-                },
-                "reviews": null,
-                "status": "published",
-                "is_featured": false,
-                "tax_percentage": "0.00",
-                "low_stock_alert": 5,
-                "tags": [],
-                "seo_title": "/lk;;",
-                "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1218,6 +1343,7 @@
                 "tags": [],
                 "seo_title": "865",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1255,6 +1381,7 @@
                 "tags": [],
                 "seo_title": "hgbg j  y yttuyireogheih ughiug 9uio uh g9ughuighfi  fhdfiuf ghfoif gfdgyi 9giudgiufdufdguifdyugf f9uygfudg",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1292,6 +1419,7 @@
                 "tags": [],
                 "seo_title": "Comforter King Size Winter Comforter 80\" X 86\" ( + - 2\" ) Lightweight & Cozy with Poly Filler [Micro-fiber Padding] Coffee and White Square Print",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1329,6 +1457,7 @@
                 "tags": [],
                 "seo_title": "Apple Logo Decal Iphone Logo Sticker - Showcase Your Apple Pride With This Logo Decal Sticker",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1366,6 +1495,7 @@
                 "tags": null,
                 "seo_title": null,
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1403,6 +1533,7 @@
                 "tags": [],
                 "seo_title": "Let's get you back online!",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": null,
                 "brand": null,
                 "assigned_employee": null
@@ -1473,6 +1604,7 @@
                 "tags": [],
                 "seo_title": "uiouou",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": {
                     "_id": "1dc6578a-1f8b-41ad-bcb1-dac70cd5bc42",
                     "name": "Fassion & Lifestyle",
@@ -1560,6 +1692,7 @@
                 "tags": [],
                 "seo_title": "oop'",
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": {
                     "_id": "1dc6578a-1f8b-41ad-bcb1-dac70cd5bc42",
                     "name": "Fassion & Lifestyle",
@@ -1581,7 +1714,7 @@
                 "image_url": null,
                 "description": null,
                 "price": "95.00",
-                "stock": 8,
+                "stock": 7,
                 "category_id": "b947f47b-32b8-4851-b575-c4ac3c185770",
                 "brand_id": "2142c683-46c5-4e40-b4ea-eacd03bbf5e3",
                 "assigned_employee_id": null,
@@ -1608,6 +1741,7 @@
                 "tags": null,
                 "seo_title": null,
                 "seo_description": null,
+                "reviews_count": 0,
                 "category": {
                     "_id": "b947f47b-32b8-4851-b575-c4ac3c185770",
                     "name": "hgjhj",
